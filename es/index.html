@@ -81,7 +81,7 @@
           </figcaption>
         </figure>
         <div class="hero-copy">
-          <p class="hero-lede">Analizo el producto y los riesgos del negocio para decidir qué probar. Uso IA para explorar escenarios y Playwright para automatizar los más importantes. Evalúo la <a href="#accesibilidad">accesibilidad</a> desde el diseño.</p>
+          <p class="hero-lede">Analizo el producto y los riesgos del negocio para decidir qué probar. Uso IA para explorar escenarios, automatizo con Playwright y pruebo la <a href="#accesibilidad">accesibilidad</a> con el teclado.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#trabajo">
               Ver mi trabajo <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -126,9 +126,10 @@
       <section class="section work" id="accesibilidad" aria-labelledby="case">
         <div>
           <p class="section-index">02 <span>/</span> Accesibilidad · a11y</p>
-          <h2 id="case">¿Se escucha el error?</h2>
-          <p>En este ejercicio del taller de Playwright intento registrarme dos veces con el mismo correo. La prueba verifica que aparezca el error y desaparezca el mensaje de éxito anterior.</p>
-          <p>Después iría un paso más allá. Con un lector de pantalla comprobaría que el error se anuncie una sola vez. Luego, usando solo el teclado, volvería al campo de correo para corregirlo e intentar de nuevo.</p>
+          <h2 id="case">¿Podés corregir el error solo con el teclado?</h2>
+          <p>Uso axe y Lighthouse para detectar problemas de accesibilidad y hago pruebas manuales con el teclado.</p>
+          <p>En el taller de Playwright, la prueba verifica qué mensajes aparecen al registrar dos veces el mismo correo. Yo también comprobaría dónde queda el foco y si puedo corregir el correo y volver a enviar el formulario sin usar el mouse.</p>
+          <p>Quiero profundizar en cómo aplicar las pautas WCAG a la navegación por teclado y los mensajes de error.</p>
           <details>
             <summary>Qué exploraría con IA</summary>
             <p>Le pediría variantes del mismo escenario, por ejemplo, un espacio al final del correo. Antes de automatizar ese caso, confirmaría con el equipo de producto si ambas direcciones deberían identificar la misma cuenta.</p>

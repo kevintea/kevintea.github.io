@@ -31,6 +31,7 @@ def check_page(page, path, width):
     page.goto(ORIGIN + path)
     assert page.locator("html").get_attribute("lang") == language
     assert page.locator("h1").inner_text().strip() == "Kevin Tea"
+    assert page.locator(".role").inner_text().strip() == "Quality Engineer"
     assert page.locator("h1").evaluate(
         "el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))"
     )
@@ -52,7 +53,13 @@ def check_page(page, path, width):
     a11y = "#accesibilidad" if language == "es" else "#accessibility"
     page.locator(f'main a[href="{a11y}"]').click()
     expect(page.locator(f"{a11y} h2")).to_be_in_viewport()
-    assert "a11y" in page.locator(a11y).inner_text().lower()
+    accessibility = page.locator(a11y).inner_text()
+    assert "a11y" in accessibility.lower()
+    keyboard = "teclado" if language == "es" else "keyboard"
+    for practice in ("axe", "Lighthouse", keyboard):
+        assert practice in accessibility, practice
+    goal = "Quiero profundizar" if language == "es" else "I want to deepen"
+    assert any(goal in line and "WCAG" in line for line in accessibility.splitlines())
     hobby = "trekking" if language == "es" else "hike"
     assert hobby in page.locator(".about").inner_text()
     label = "Simulated" if language == "en" else "simulado"

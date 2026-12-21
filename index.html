@@ -78,7 +78,7 @@
           </figcaption>
         </figure>
         <div class="hero-copy">
-          <p class="hero-lede">Product goals and business risks guide what I test. I use AI to explore scenarios and Playwright to automate the critical ones. I review <a href="#accessibility">accessibility</a> from the first design.</p>
+          <p class="hero-lede">Product goals and business risks guide what I test. I use AI to explore scenarios, automate tests with Playwright and check <a href="#accessibility">accessibility</a> by navigating with the keyboard.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">
               Explore my work <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -123,9 +123,10 @@
       <section class="section work" id="accessibility" aria-labelledby="case">
         <div>
           <p class="section-index">02 <span>/</span> Accessibility · a11y</p>
-          <h2 id="case">Can you hear the error?</h2>
-          <p>In this Playwright workshop exercise, I try to sign up twice with the same email. The test checks that the error appears and the previous success message disappears.</p>
-          <p>I’d take it a step further. With a screen reader, I’d check that the error is announced once. Then I’d use only the keyboard to find the email field, correct it and try again.</p>
+          <h2 id="case">Can you fix the error using only the keyboard?</h2>
+          <p>I use axe and Lighthouse to find accessibility issues and test manually with the keyboard.</p>
+          <p>The Playwright workshop test checks which messages appear when someone signs up twice with the same email. I’d also check where focus lands and whether I can correct the email and resubmit the form without a mouse.</p>
+          <p>I want to deepen my understanding of how WCAG applies to keyboard navigation and error messages.</p>
           <details>
             <summary>What I’d explore next with AI</summary>
             <p>I’d ask for variations on the same scenario, such as an extra space at the end of the email. Then I’d check with the product team whether both addresses should count as the same account before automating that rule.</p>
