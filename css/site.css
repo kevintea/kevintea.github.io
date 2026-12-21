@@ -203,6 +203,8 @@ p {
 }
 
 .portfolio {
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --warning: #ffbd90;
   --surface: #0b1c1d;
   --surface-raised: #102728;
@@ -1297,7 +1299,7 @@ details p {
     order: 1;
     width: 100%;
     justify-content: space-between;
-    font-size: clamp(0.75rem, 3.15vw, 0.9rem);
+    font-size: clamp(0.8125rem, 3.4vw, 0.9rem);
   }
 
   .theme {
@@ -1505,10 +1507,6 @@ details p {
     gap: 0.15rem;
   }
 
-  .nav-links {
-    font-size: 0.71rem;
-  }
-
   .demo {
     padding: 1rem;
   }
@@ -1541,6 +1539,20 @@ details p {
 
   .work-links a {
     font-size: 0.83rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 0.5rem;
+    text-align: center;
+  }
+
+  .portfolio main,
+  .section {
+    scroll-margin-top: 9.5rem;
   }
 }
 

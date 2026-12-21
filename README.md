@@ -47,7 +47,9 @@ payment retry and an AI-assisted review. These simulations run no transactions o
 With Python 3.9+, Playwright for Python and Google Chrome installed, run
 `python -B tests/portfolio.py` from the repository root. The checks serve local files through
 Playwright's request interception and block external requests, including web fonts. They cover
-both languages at four widths, navigation, keyboard interaction and legacy links.
+both languages at four widths, navigation, keyboard interaction and legacy links. They check the
+font declarations and menu layout with fallback fonts. To check the actual typefaces, open
+the site online and confirm that headings use Fraunces and body text uses DM Sans.
 
 ## Español
 
@@ -97,3 +99,5 @@ Con Python 3.9 o posterior, Playwright para Python y Google Chrome instalados, e
 `python -B tests/portfolio.py` desde la raíz del repositorio. Playwright intercepta las
 solicitudes para servir los archivos locales y bloquea las externas, incluidas las fuentes web.
 Las pruebas cubren los dos idiomas en cuatro anchos, la navegación, el teclado y los enlaces anteriores.
+También verifican las fuentes declaradas y el menú con las fuentes de respaldo. Para comprobar la
+tipografía real, abrí el sitio con conexión y verificá que los títulos usen Fraunces y el texto, DM Sans.

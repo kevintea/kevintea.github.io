@@ -1,7 +1,7 @@
 """Check the real portfolio pages in Chrome, offline and without a server."""
 
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -195,6 +195,25 @@ def check_lab(page, language):
     expect(trip.get_by_role("radio", name="25 h")).to_be_checked()
 
 
+def check_typography(page):
+    stylesheet = page.locator('link[rel="stylesheet"][href^="https://fonts.googleapis.com/"]')
+    families = parse_qs(urlsplit(stylesheet.get_attribute("href")).query)["family"]
+    assert {family.split(":")[0] for family in families} == {"DM Sans", "Fraunces"}, families
+    for selector, family in (("h1, h2", "Fraunces"), (".hero-lede, .role, .nav-links a", "DM Sans")):
+        fonts = page.locator(selector).evaluate_all(
+            "els => els.map(el => getComputedStyle(el).fontFamily.split(',')[0])"
+        )
+        assert fonts and all(font.strip('"') == family for font in fonts), fonts
+    assert page.locator(".nav-links a").evaluate_all(
+        """links => links.every(link => {
+            const style = getComputedStyle(link);
+            const text = document.createRange();
+            text.selectNodeContents(link);
+            return parseFloat(style.fontSize) >= 13 && text.getClientRects().length === 1;
+        })"""
+    ), "Each navigation label needs to fit on one line at 13px or larger"
+
+
 def check_page(page, path, width):
     language, peer, work, method, contact = PAGES[path]
     page.set_viewport_size({"width": width, "height": 850})
@@ -202,6 +221,7 @@ def check_page(page, path, width):
     assert page.locator("html").get_attribute("lang") == language
     assert page.locator("h1").inner_text().strip() == "Kevin Tea"
     assert page.locator(".role").inner_text().strip() == "Quality Engineer"
+    check_typography(page)
     assert page.locator("h1").evaluate(
         "el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))"
     )
