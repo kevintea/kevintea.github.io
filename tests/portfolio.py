@@ -25,6 +25,33 @@ def serve_local(route):
     route.fulfill(status=404, path=ROOT / "404.html")
 
 
+def check_psynaps(page, language):
+    es = language == "es"
+    founder = "Cofundador de Psynaps" if es else "Co-founder of Psynaps"
+    hero = page.locator(".hero")
+    assert founder in hero.inner_text()
+    assert ("producción" if es else "release") in hero.locator(".hero-lede").inner_text()
+    case = page.locator(".hero + #psynaps")
+    assert case.count() == 1
+    hero.locator(".button").press("Enter")
+    assert page.url.endswith("#psynaps")
+    expect(case.get_by_role("heading", name="Psynaps", exact=True)).to_be_in_viewport()
+    assert case.bounding_box()["y"] >= page.locator("header").bounding_box()["height"]
+    expect(case.locator('a[href="https://psynaps.app/"]')).to_be_visible()
+    counts = ["+300", "+60.000", "+12.000"] if es else ["300+", "60,000+", "12,000+"]
+    expect(case.locator("dd")).to_have_text(counts)
+    topics = (["Producto", "Calidad", "Operación", "IA responsable"] if es
+              else ["Product", "Quality", "Operations", "Responsible AI"])
+    expect(case.locator("summary")).to_have_text(topics)
+    for detail in case.locator("details").all():
+        if detail.get_attribute("open") is None:
+            detail.locator("summary").press("Enter")
+        expect(detail.locator("p")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        detail.locator("summary").press("Space")
+        expect(detail.locator("p")).to_be_hidden()
+
+
 def check_method(page, language):
     es = language == "es"
     assert ("cientos de pruebas" if es else "hundreds of tests") in page.locator(".hero-lede").inner_text()
@@ -172,6 +199,7 @@ def check_page(page, path, width):
     for tool in ("Codex", "Gentle AI", "Engram", "Claude Code", "OpenCode"):
         assert tool in workflow_text, tool
 
+    check_psynaps(page, language)
     check_method(page, language)
     check_lab(page, language)
     check_notes(page, language)

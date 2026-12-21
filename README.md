@@ -9,6 +9,9 @@ testing and automation. A Playwright workshop example links directly to the test
 the existing assertions from a proposed follow-up. The site uses semantic HTML and CSS without
 a build step or JavaScript.
 
+[Psynaps](./index.html#psynaps) is the featured product. Kevin describes his own release
+responsibilities. Usage figures come from [Psynaps](https://psynaps.app/) and are static.
+
 ## Structure
 
 - `/index.html`: canonical English version.
@@ -50,6 +53,10 @@ El portfolio presenta el enfoque de Kevin sobre riesgos de producto, análisis f
 pruebas asistidas por IA y automatización. Un ejemplo del taller de Playwright enlaza con
 la prueba y distingue las verificaciones actuales de una posible ampliación.
 El sitio utiliza HTML semántico y CSS sin compilación ni JavaScript.
+
+[Psynaps](./es/index.html#psynaps) es el producto destacado. Kevin explica su papel en las
+decisiones de salida a producción. Las cifras de uso son estáticas y provienen de
+[Psynaps](https://psynaps.app/).
 
 ### Estructura
 

@@ -750,6 +750,94 @@ a:hover .out {
   margin-block: 1.2rem 0.15rem;
 }
 
+.product-case {
+  align-items: start;
+  row-gap: 0;
+}
+
+.product-case h2 {
+  font-size: clamp(3.25rem, 6vw, 5.5rem);
+  margin-bottom: 0.35rem;
+}
+
+.product-story p + p {
+  margin-top: 1rem;
+}
+
+.product-story p.product-role {
+  color: var(--accent);
+  font-size: 0.91rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.decisions {
+  border-top: 1px solid var(--line);
+}
+
+.decisions details {
+  padding-block: 1.1rem;
+}
+
+.decisions summary {
+  min-height: 2rem;
+}
+
+.decisions details[open] summary {
+  color: var(--accent);
+}
+
+.product-stats,
+.product-links {
+  grid-column: 1 / -1;
+}
+
+.product-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: clamp(1.6rem, 3vw, 2.6rem);
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0.8rem;
+  border-block: 1px solid var(--line);
+}
+
+.product-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding-inline: 0.7rem;
+}
+
+.product-stats div + div {
+  border-left: 1px solid var(--line);
+}
+
+.product-stats dd {
+  margin: 0;
+  color: var(--accent);
+  font: 500 clamp(2.7rem, 5vw, 4rem)/1 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.product-stats dt {
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+.product-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+
+.product-links .text-link:first-child {
+  font-size: 0.85rem;
+}
+
 .work-intro,
 .process {
   display: block;
@@ -1287,6 +1375,47 @@ details p {
   .portfolio main,
   .section {
     scroll-margin-top: 6.5rem;
+  }
+
+  .product-case {
+    row-gap: 0;
+  }
+
+  .product-case h2 {
+    margin-bottom: 0.35rem;
+  }
+
+  .decisions {
+    margin-top: 1.75rem;
+  }
+
+  .product-stats {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .product-stats div {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    text-align: left;
+    padding: 0;
+    gap: 1rem;
+  }
+
+  .product-stats div + div {
+    border: 0;
+  }
+
+  .product-stats dd {
+    grid-area: 1 / 1;
+    font-size: clamp(2rem, 9.5vw, 2.65rem);
+  }
+
+  .product-stats dt {
+    grid-column: 2;
+    font-size: 0.85rem;
   }
 
   .section-heading,
