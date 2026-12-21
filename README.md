@@ -26,6 +26,10 @@ GitHub Pages deployment at `https://kevintea.github.io/`.
 The sun and moon control switches the current page between dark and light. Each language page
 starts in dark mode. Expand the experience entries with a click or the keyboard.
 
+In [Quality Engineering Lab](./index.html#lab), use Tab to reach a group and the arrow keys to
+change the case or its inputs. The CSS switches between prepared outcomes for a booking, a
+payment retry and an AI-assisted review. These simulations run no transactions or agents.
+
 ### Optional browser checks
 
 With Python 3.9+, Playwright for Python and Google Chrome installed, run
@@ -58,6 +62,10 @@ intencionalmente el despliegue de GitHub Pages en `https://kevintea.github.io/`.
 
 El control del sol y la luna cambia el tema de la página actual. Cada idioma comienza en modo
 oscuro. Los apartados de experiencia se pueden desplegar con un clic o con el teclado.
+
+En [Quality Engineering Lab](./es/index.html#lab), usá Tab para llegar a cada grupo y las flechas
+para cambiar de caso o de opción. El CSS muestra resultados preparados para una reserva, un
+reintento de pago y una revisión con IA. Son simulaciones sin transacciones ni agentes en vivo.
 
 ### Pruebas opcionales de navegador
 

@@ -44,6 +44,7 @@
         <a class="brand" href="/" aria-label="Kevin Tea, home">KT<span>.</span></a>
         <div class="nav-links">
           <a href="#work">Work</a>
+          <a href="#lab">Lab</a>
           <a href="#method">Experience</a>
           <a href="#about">About</a>
           <a href="#connect">Contact</a>
@@ -78,7 +79,8 @@
           </figcaption>
         </figure>
         <div class="hero-copy">
-          <p class="hero-lede">Product goals and business risks guide what I test. I design workflows for AI agents, automate tests with Playwright and check <a href="#accessibility">accessibility</a> by navigating with the keyboard.</p>
+          <p class="specialties">AI-Assisted Engineering · Test Strategy · <a href="#accessibility">Accessibility</a></p>
+          <p class="hero-lede">I design quality systems around the rules of each business. I combine product analysis, automation, exploratory testing and AI to uncover risks and challenge assumptions before release.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">
               Explore my work <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -89,7 +91,7 @@
         </div>
       </section>
 
-      <section class="section cases" id="work" aria-labelledby="workflow-title">
+      <section class="section work-intro" id="work" aria-labelledby="workflow-title">
         <div class="workflows">
           <div>
             <p class="section-index">01 <span>/</span> Work</p>
@@ -115,38 +117,176 @@
             </div>
           </div>
         </div>
-        <h2 id="scenarios">How I test a business rule</h2>
-        <div class="scenario-list">
-          <article>
-            <p class="case-type">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M2 19 10 5l8 14H2Zm12-7 3-5 6 12h-5M7 11l3 2 3-2" /></svg>
-              Simulated case · Travel
-            </p>
-            <h3>What time does the hike start?</h3>
-            <p>A hiker books a guided walk from another country. The booking page says 8 am in their home time zone. The email uses local time at the trailhead. They could miss the departure.</p>
-            <details open>
-              <summary>Heuristic testing</summary>
-              <p>What changes at midnight? I’d agree with the operator on which time the hiker should see. Then I’d use Playwright to simulate two time zones where the same hike falls on different dates and compare the booking, email and calendar invite.</p>
+      </section>
+
+      <section class="section lab" id="lab" aria-labelledby="lab-title">
+        <p class="section-index">02 <span>/</span> Simulated cases</p>
+        <h2 id="lab-title" lang="en">Quality Engineering Lab</h2>
+        <fieldset class="case-picker">
+          <legend>Choose a simulated case</legend>
+          <div class="options-row">
+            <label>
+              <input type="radio" name="case" value="trip" aria-controls="trip" checked />
+              <svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M2 19 10 5l8 14H2Zm12-7 3-5 6 12h-5M7 11l3 2 3-2" /></svg> Trekking
+            </label>
+            <label>
+              <input type="radio" name="case" value="pay" aria-controls="pay" />
+              <svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M7 15h3" /></svg> Payments
+            </label>
+            <label>
+              <input type="radio" name="case" value="agents" aria-controls="agents" />
+              <svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 1 1 0-6M5 15a3 3 0 1 1 0 6 3 3 0 1 1 0-6M19 15a3 3 0 1 1 0 6 3 3 0 1 1 0-6M12 8v3m-7 4v-4h14v4" /></svg> AI agents
+            </label>
+          </div>
+        </fieldset>
+
+        <article id="trip" aria-labelledby="trip-title">
+          <div class="lab-story">
+            <p class="technique">Simulated case 01 · Boundary analysis · Mutation testing</p>
+            <h3 id="trip-title">Is cancellation free at exactly 24 hours?</h3>
+            <p>A guided hike allows free cancellation at least 24 hours before departure. An AI assistant suggests testing 23 and 25 hours. I’d add the boundary itself.</p>
+            <details>
+              <summary>What else would I check?</summary>
+              <p>My heuristic is to change one thing at a time. I’d switch time zones, reschedule the hike and ask the operator which departure time starts the countdown. I’d also cancel using only the keyboard.</p>
             </details>
-          </article>
-          <article>
-            <p class="case-type">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M3 5h18v14H3zM3 10h18M7 15h3" /></svg>
-              Simulated case · E-commerce
-            </p>
-            <h3>One order, two charges?</h3>
-            <p>A payment goes through, but the confirmation never arrives. A shopper tries again. The store risks a duplicate charge and a support request.</p>
-            <details open>
-              <summary>Mutation testing</summary>
-              <p>I’d simulate a retry and check for a single charge. Then I’d remove the condition that prevents a second charge in a copy of the code. If the test still passed, I’d investigate what it was actually checking.</p>
+          </div>
+          <div class="demo">
+            <fieldset>
+              <legend>Time before departure</legend>
+              <div class="options-row">
+                <label>
+                  <input type="radio" name="trip" value="trip-0" aria-controls="trip-0" />
+                  23 h
+                </label>
+                <label>
+                  <input type="radio" name="trip" value="trip-1" aria-controls="trip-1" checked />
+                  24 h
+                </label>
+                <label>
+                  <input type="radio" name="trip" value="trip-2" aria-controls="trip-2" />
+                  25 h
+                </label>
+              </div>
+              <div role="status">
+                <div id="trip-0">
+                  <dl>
+                    <div><dt>Agreed rule <code>≥ 24 h</code></dt><dd>Fee</dd></div>
+                    <div><dt>Mutated rule <code>&gt; 24 h</code></dt><dd>Fee</dd></div>
+                  </dl>
+                  <p>Both charge a fee. This test misses the change.</p>
+                </div>
+                <div id="trip-1">
+                  <dl>
+                    <div><dt>Agreed rule <code>≥ 24 h</code></dt><dd>Free</dd></div>
+                    <div><dt>Mutated rule <code>&gt; 24 h</code></dt><dd class="alert">Fee</dd></div>
+                  </dl>
+                  <p>The test catches the change. The new rule would charge someone who can still cancel for free.</p>
+                </div>
+                <div id="trip-2">
+                  <dl>
+                    <div><dt>Agreed rule <code>≥ 24 h</code></dt><dd>Free</dd></div>
+                    <div><dt>Mutated rule <code>&gt; 24 h</code></dt><dd>Free</dd></div>
+                  </dl>
+                  <p>Both allow free cancellation. This test misses the change.</p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </article>
+
+        <article id="pay" aria-labelledby="pay-title">
+          <div class="lab-story">
+            <p class="technique">Simulated case 02 · State transitions · Property-based testing</p>
+            <h3 id="pay-title">All tests pass. Why did I pay twice?</h3>
+            <p>The payment goes through, but the confirmation is lost. The shopper retries. The order looks fine, yet the simulated ledger shows two charges.</p>
+            <details>
+              <summary>How would I extend this test?</summary>
+              <p>I’d model the move from pending to paid to confirmed. Across different delays and retries, I’d check that the same order always has one charge and that its status is clear without relying on color.</p>
             </details>
-          </article>
-        </div>
+          </div>
+          <div class="demo">
+            <fieldset>
+              <legend>What does the test check?</legend>
+              <div class="options-row">
+                <label>
+                  <input type="radio" name="pay" value="pay-0" aria-controls="pay-0" checked />
+                  Order only
+                </label>
+                <label>
+                  <input type="radio" name="pay" value="pay-1" aria-controls="pay-1" />
+                  Order and charges
+                </label>
+              </div>
+              <div role="status">
+                <div id="pay-0">
+                  <dl>
+                    <div><dt>Order status</dt><dd>Confirmed</dd></div>
+                    <div><dt>Charges for this order</dt><dd>2 charges</dd></div>
+                  </dl>
+                  <p>1/1 passed. Checking the order alone lets a duplicate charge slip through.</p>
+                </div>
+                <div id="pay-1">
+                  <dl>
+                    <div><dt>Order status</dt><dd>Confirmed</dd></div>
+                    <div><dt>Charges for this order</dt><dd class="alert">2 charges</dd></div>
+                  </dl>
+                  <p>1/2 passed. The second check catches two charges for a single order.</p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </article>
+
+        <article id="agents" aria-labelledby="agents-title">
+          <div class="lab-story">
+            <p class="technique">Simulated case 03 · Independent review · High-impact risks</p>
+            <h3 id="agents-title">Who reviews the agents?</h3>
+            <p>An agent fixes a form’s error message. Its test checks the text, but a keyboard user may still be stuck. I’d ask a different agent to look for that gap.</p>
+            <p class="inspiration">Portable Work Method + Portable QA Harness</p>
+            <details>
+              <summary>How does this fit my projects?</summary>
+              <p>I use Portable Work Method to define the scope and evidence. Portable QA Harness keeps test results separate from review findings. This six-step exercise illustrates how I’d combine them.</p>
+            </details>
+          </div>
+          <div class="demo">
+            <fieldset>
+              <legend>Follow the review</legend>
+              <div class="options-row">
+                <label>
+                  <input type="radio" name="agents" value="agents-0" aria-controls="agents-0" checked />
+                  Design
+                </label>
+                <label>
+                  <input type="radio" name="agents" value="agents-1" aria-controls="agents-1" />
+                  Review
+                </label>
+                <label>
+                  <input type="radio" name="agents" value="agents-2" aria-controls="agents-2" />
+                  Evidence
+                </label>
+              </div>
+              <div role="status">
+                <div id="agents-0">
+                  <p><strong>01 · Requirement</strong>An agent turns the rule into a task. A user must be able to correct an email without a mouse.</p>
+                  <p><strong>02 · Risk</strong>A second agent flags the risk of losing focus after submission.</p>
+                </div>
+                <div id="agents-1">
+                  <p><strong>03 · Tests</strong>A test agent reproduces the error and checks the message.</p>
+                  <p><strong>04 · Independent review</strong>The reviewer asks for a keyboard test that returns to the field, corrects it and resubmits.</p>
+                </div>
+                <div id="agents-2">
+                  <p><strong>05 · Mutation</strong>I’d make the field unreachable by keyboard in a test copy. The new test should fail.</p>
+                  <p><strong>06 · Decision</strong>I’d save the result and focus trace. If the test missed the change, I’d hold the release.</p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </article>
       </section>
 
       <section class="section work" id="accessibility" aria-labelledby="case">
         <div>
-          <p class="section-index">02 <span>/</span> Accessibility · a11y</p>
+          <p class="section-index">03 <span>/</span> Accessibility · a11y</p>
           <h2 id="case">Can you fix the error using only the keyboard?</h2>
           <p>I use axe and Lighthouse to find accessibility issues and test manually with the keyboard.</p>
           <p>The Playwright workshop test checks which messages appear when someone signs up twice with the same email. I’d also check where focus lands and whether I can correct the email and resubmit the form without a mouse.</p>
@@ -177,7 +317,7 @@
 
       <section class="section experience" id="method" aria-labelledby="practice">
         <div>
-          <p class="section-index">03 <span>/</span> Experience</p>
+          <p class="section-index">04 <span>/</span> Experience</p>
           <h2 id="practice">From risk to tests</h2>
         </div>
         <div class="disciplines">
@@ -206,7 +346,7 @@
 
       <section class="section about" id="about" aria-labelledby="personal">
         <div>
-          <p class="section-index">04 <span>/</span> About me</p>
+          <p class="section-index">05 <span>/</span> About me</p>
           <h2 id="personal">Beyond the coast</h2>
           <p>I live in Mar del Plata, Argentina. I love the conversations that happen when you travel and meet people who see the world differently. I have the ocean close by, but whenever I can, I head to the mountains for a hike.</p>
         </div>
@@ -215,7 +355,7 @@
 
       <section class="section contact" id="connect" aria-labelledby="reach">
         <div>
-          <p class="section-index">05 <span>/</span> Contact</p>
+          <p class="section-index">06 <span>/</span> Contact</p>
           <h2 id="reach">Let’s talk about QA.</h2>
           <p>I’m open to Quality Engineering and QA Automation roles. If you’re hiring, need help with a testing strategy or want to share ideas, let’s connect.</p>
         </div>

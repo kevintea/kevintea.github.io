@@ -47,6 +47,7 @@
         <a class="brand" href="/es/" aria-label="Kevin Tea, inicio">KT<span>.</span></a>
         <div class="nav-links">
           <a href="#trabajo">Trabajo</a>
+          <a href="#lab">Lab</a>
           <a href="#metodo">Experiencia</a>
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#contacto">Contacto</a>
@@ -81,7 +82,8 @@
           </figcaption>
         </figure>
         <div class="hero-copy">
-          <p class="hero-lede">Analizo el producto y los riesgos del negocio para decidir qué probar. Diseño flujos de trabajo con agentes de IA, automatizo con Playwright y evalúo la <a href="#accesibilidad">accesibilidad</a> con el teclado.</p>
+          <p class="specialties">Ingeniería con IA · Estrategia de pruebas · <a href="#accesibilidad">Accesibilidad</a></p>
+          <p class="hero-lede">Diseño sistemas de calidad adaptados a las reglas de cada negocio. Combino análisis de producto, automatización, exploración heurística e inteligencia artificial para identificar riesgos, cuestionar supuestos y mejorar la confianza en cada entrega.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#trabajo">
               Ver mi trabajo <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -92,7 +94,7 @@
         </div>
       </section>
 
-      <section class="section cases" id="trabajo" aria-labelledby="workflow-title">
+      <section class="section work-intro" id="trabajo" aria-labelledby="workflow-title">
         <div class="workflows">
           <div>
             <p class="section-index">01 <span>/</span> Trabajo</p>
@@ -118,38 +120,176 @@
             </div>
           </div>
         </div>
-        <h2 id="scenarios">Cómo pruebo una regla de negocio</h2>
-        <div class="scenario-list">
-          <article>
-            <p class="case-type">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M2 19 10 5l8 14H2Zm12-7 3-5 6 12h-5M7 11l3 2 3-2" /></svg>
-              Caso simulado · Turismo
-            </p>
-            <h3>¿A qué hora empieza el trekking?</h3>
-            <p>Al reservar una caminata desde otro país, la web muestra la hora del viajero y el correo, la hora del destino. Esa diferencia puede hacer que se pierda la salida.</p>
-            <details open>
-              <summary>Exploración heurística</summary>
-              <p>¿Qué cambia al cruzar la medianoche? Acordaría con el operador qué hora debe ver el viajero. Con Playwright simularía dos husos horarios en los que la misma salida cae en días distintos y compararía la reserva, el correo y el calendario.</p>
+      </section>
+
+      <section class="section lab" id="lab" aria-labelledby="lab-title">
+        <p class="section-index">02 <span>/</span> Casos simulados</p>
+        <h2 id="lab-title" lang="en">Quality Engineering Lab</h2>
+        <fieldset class="case-picker">
+          <legend>Elegí un caso simulado</legend>
+          <div class="options-row">
+            <label>
+              <input type="radio" name="case" value="trip" aria-controls="trip" checked />
+              <svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M2 19 10 5l8 14H2Zm12-7 3-5 6 12h-5M7 11l3 2 3-2" /></svg> Trekking
+            </label>
+            <label>
+              <input type="radio" name="case" value="pay" aria-controls="pay" />
+              <svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M7 15h3" /></svg> Pagos
+            </label>
+            <label>
+              <input type="radio" name="case" value="agents" aria-controls="agents" />
+              <svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 1 1 0-6M5 15a3 3 0 1 1 0 6 3 3 0 1 1 0-6M19 15a3 3 0 1 1 0 6 3 3 0 1 1 0-6M12 8v3m-7 4v-4h14v4" /></svg> Agentes IA
+            </label>
+          </div>
+        </fieldset>
+
+        <article id="trip" aria-labelledby="trip-title">
+          <div class="lab-story">
+            <p class="technique">Caso simulado 01 · Análisis de límites · Mutation testing</p>
+            <h3 id="trip-title">¿Cancelar justo 24 horas antes es gratis?</h3>
+            <p>Una excursión permite cancelar sin cargo con al menos 24 horas de anticipación. La IA propone probar con 23 y 25 horas. Yo sumaría el caso que define la regla.</p>
+            <details>
+              <summary>¿Qué más revisaría?</summary>
+              <p>Mi heurística es cambiar una condición a la vez. Probaría otro huso horario, simularía una reprogramación y confirmaría con el operador qué horario cuenta. También cancelaría usando solo el teclado.</p>
             </details>
-          </article>
-          <article>
-            <p class="case-type">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M3 5h18v14H3zM3 10h18M7 15h3" /></svg>
-              Caso simulado · Comercio electrónico
-            </p>
-            <h3>¿Un pedido y dos cobros?</h3>
-            <p>El pago se procesa, pero la confirmación nunca llega. La persona vuelve a intentarlo. La tienda se arriesga a cobrarle dos veces y recibir un reclamo.</p>
-            <details open>
-              <summary lang="en">Mutation testing</summary>
-              <p>Simularía un reintento y verificaría que haya un solo cobro. Después, en una copia del código, quitaría la condición que impide cobrar dos veces. Si la prueba sigue pasando, revisaría qué está comprobando realmente.</p>
+          </div>
+          <div class="demo">
+            <fieldset>
+              <legend>Tiempo antes de la salida</legend>
+              <div class="options-row">
+                <label>
+                  <input type="radio" name="trip" value="trip-0" aria-controls="trip-0" />
+                  23 h
+                </label>
+                <label>
+                  <input type="radio" name="trip" value="trip-1" aria-controls="trip-1" checked />
+                  24 h
+                </label>
+                <label>
+                  <input type="radio" name="trip" value="trip-2" aria-controls="trip-2" />
+                  25 h
+                </label>
+              </div>
+              <div role="status">
+                <div id="trip-0">
+                  <dl>
+                    <div><dt>Regla acordada <code>≥ 24 h</code></dt><dd>Con cargo</dd></div>
+                    <div><dt>Regla modificada <code>&gt; 24 h</code></dt><dd>Con cargo</dd></div>
+                  </dl>
+                  <p>Ambas cobran un cargo. Este caso deja pasar el cambio.</p>
+                </div>
+                <div id="trip-1">
+                  <dl>
+                    <div><dt>Regla acordada <code>≥ 24 h</code></dt><dd>Gratis</dd></div>
+                    <div><dt>Regla modificada <code>&gt; 24 h</code></dt><dd class="alert">Con cargo</dd></div>
+                  </dl>
+                  <p>La prueba detecta el cambio. La nueva regla cobraría una cancelación que debería ser gratis.</p>
+                </div>
+                <div id="trip-2">
+                  <dl>
+                    <div><dt>Regla acordada <code>≥ 24 h</code></dt><dd>Gratis</dd></div>
+                    <div><dt>Regla modificada <code>&gt; 24 h</code></dt><dd>Gratis</dd></div>
+                  </dl>
+                  <p>Ambas permiten cancelar gratis. Este caso deja pasar el cambio.</p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </article>
+
+        <article id="pay" aria-labelledby="pay-title">
+          <div class="lab-story">
+            <p class="technique">Caso simulado 02 · Transiciones de estado · Pruebas basadas en propiedades</p>
+            <h3 id="pay-title">¿Todas las pruebas pasan y hay dos cobros?</h3>
+            <p>El pago se procesa, pero la confirmación se pierde. La persona vuelve a intentarlo. El pedido figura confirmado, aunque el registro simulado muestra dos cobros.</p>
+            <details>
+              <summary>¿Cómo ampliaría la prueba?</summary>
+              <p>Modelaría el paso de pendiente a pagado y luego a confirmado. Variaría las demoras y los reintentos para comprobar que el mismo pedido tenga un único cobro y que se entienda su estado sin depender del color.</p>
             </details>
-          </article>
-        </div>
+          </div>
+          <div class="demo">
+            <fieldset>
+              <legend>¿Qué querés verificar?</legend>
+              <div class="options-row">
+                <label>
+                  <input type="radio" name="pay" value="pay-0" aria-controls="pay-0" checked />
+                  Solo pedido
+                </label>
+                <label>
+                  <input type="radio" name="pay" value="pay-1" aria-controls="pay-1" />
+                  Pedido y cobros
+                </label>
+              </div>
+              <div role="status">
+                <div id="pay-0">
+                  <dl>
+                    <div><dt>Estado del pedido</dt><dd>Confirmado</dd></div>
+                    <div><dt>Cobros del pedido</dt><dd>2 cobros</dd></div>
+                  </dl>
+                  <p>1/1 correcta. Revisar solo el pedido deja pasar el cobro duplicado.</p>
+                </div>
+                <div id="pay-1">
+                  <dl>
+                    <div><dt>Estado del pedido</dt><dd>Confirmado</dd></div>
+                    <div><dt>Cobros del pedido</dt><dd class="alert">2 cobros</dd></div>
+                  </dl>
+                  <p>1/2 correctas. La segunda verificación detecta dos cobros para un mismo pedido.</p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </article>
+
+        <article id="agents" aria-labelledby="agents-title">
+          <div class="lab-story">
+            <p class="technique">Caso simulado 03 · Revisión independiente · Riesgo de producto</p>
+            <h3 id="agents-title">¿Quién revisa a los agentes?</h3>
+            <p>Un agente corrige el mensaje de error de un formulario. Su prueba valida el texto, pero alguien que usa el teclado podría quedar bloqueado. Le pediría a otro agente que investigue ese riesgo.</p>
+            <p class="inspiration">Portable Work Method + Portable QA Harness</p>
+            <details>
+              <summary>¿Cómo se conecta con mis proyectos?</summary>
+              <p>Uso Portable Work Method para definir el alcance y la evidencia. Portable QA Harness separa resultados de pruebas y hallazgos de revisión. Este ejercicio de seis pasos ilustra cómo los combinaría.</p>
+            </details>
+          </div>
+          <div class="demo">
+            <fieldset>
+              <legend>Recorré la revisión</legend>
+              <div class="options-row">
+                <label>
+                  <input type="radio" name="agents" value="agents-0" aria-controls="agents-0" checked />
+                  Diseño
+                </label>
+                <label>
+                  <input type="radio" name="agents" value="agents-1" aria-controls="agents-1" />
+                  Revisión
+                </label>
+                <label>
+                  <input type="radio" name="agents" value="agents-2" aria-controls="agents-2" />
+                  Evidencia
+                </label>
+              </div>
+              <div role="status">
+                <div id="agents-0">
+                  <p><strong>01 · Requisito</strong>Un agente traduce la regla en una tarea. La persona debe poder corregir el correo sin usar el mouse.</p>
+                  <p><strong>02 · Riesgo</strong>Otro agente identifica dónde podría perderse el foco después del envío.</p>
+                </div>
+                <div id="agents-1">
+                  <p><strong>03 · Pruebas</strong>Un agente reproduce el error y comprueba el mensaje.</p>
+                  <p><strong>04 · Revisión independiente</strong>El revisor pide probar con teclado si se puede volver al campo, corregirlo y reenviar.</p>
+                </div>
+                <div id="agents-2">
+                  <p><strong>05 · Mutación</strong>En una copia de prueba impediría llegar al campo con el teclado. La nueva prueba debería fallar.</p>
+                  <p><strong>06 · Decisión</strong>Guardaría el resultado y el recorrido del foco. Si la prueba no detectara el cambio, frenaría la entrega.</p>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </article>
       </section>
 
       <section class="section work" id="accesibilidad" aria-labelledby="case">
         <div>
-          <p class="section-index">02 <span>/</span> Accesibilidad · a11y</p>
+          <p class="section-index">03 <span>/</span> Accesibilidad · a11y</p>
           <h2 id="case">¿Podés corregir el error solo con el teclado?</h2>
           <p>Uso axe y Lighthouse para detectar problemas de accesibilidad y hago pruebas manuales con el teclado.</p>
           <p>En el taller de Playwright, la prueba verifica qué mensajes aparecen al registrar dos veces el mismo correo. Yo también comprobaría dónde queda el foco y si puedo corregir el correo y volver a enviar el formulario sin usar el mouse.</p>
@@ -180,7 +320,7 @@
 
       <section class="section experience" id="metodo" aria-labelledby="practice">
         <div>
-          <p class="section-index">03 <span>/</span> Experiencia</p>
+          <p class="section-index">04 <span>/</span> Experiencia</p>
           <h2 id="practice">Del riesgo a la prueba</h2>
         </div>
         <div class="disciplines">
@@ -209,7 +349,7 @@
 
       <section class="section about" id="sobre-mi" aria-labelledby="personal">
         <div>
-          <p class="section-index">04 <span>/</span> Sobre mí</p>
+          <p class="section-index">05 <span>/</span> Sobre mí</p>
           <h2 id="personal">De la costa a la montaña</h2>
           <p>Vivo en Mar del Plata. Me gusta viajar por el intercambio cultural, sobre todo por esas charlas con gente que ve el mundo de otra manera. Y aunque tengo el mar cerca, cuando puedo me escapo a la montaña a hacer trekking.</p>
         </div>
@@ -218,7 +358,7 @@
 
       <section class="section contact" id="contacto" aria-labelledby="reach">
         <div>
-          <p class="section-index">05 <span>/</span> Contacto</p>
+          <p class="section-index">06 <span>/</span> Contacto</p>
           <h2 id="reach">Hablemos de QA.</h2>
           <p>Busco oportunidades en Quality Engineering y QA Automation. Si estás armando un equipo, necesitás ayuda con una estrategia de pruebas o querés compartir ideas, escribime.</p>
         </div>

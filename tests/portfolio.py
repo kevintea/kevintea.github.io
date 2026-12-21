@@ -25,6 +25,62 @@ def serve_local(route):
     route.fulfill(status=404, path=ROOT / "404.html")
 
 
+def check_lab(page, language):
+    es = language == "es"
+    lab = page.locator("#lab")
+    page.locator('nav a[href="#lab"]').click()
+    assert page.url.endswith("#lab")
+    expect(lab.get_by_role("heading", name="Quality Engineering Lab")).to_be_in_viewport()
+    assert lab.bounding_box()["y"] >= page.locator("header").bounding_box()["height"]
+    cases = lab.locator("article")
+    picker = lab.locator(".case-picker").get_by_role("radio")
+    assert cases.count() == picker.count() == 3
+
+    def select_case(index):
+        if index:
+            picker.nth(index - 1).press("ArrowRight")
+        expect(picker.nth(index)).to_be_checked()
+        assert lab.locator("article:visible").count() == 1
+        case = cases.nth(index)
+        assert case.is_visible()
+        assert ("Caso simulado" if es else "Simulated case") in case.inner_text()
+        assert page.locator("html").evaluate("el => el.scrollWidth <= el.clientWidth")
+        summary = case.locator("summary")
+        summary.press("Enter")
+        expect(case.locator("details p")).to_be_visible()
+        return case
+
+    def check_result(case, choice, expected):
+        radio = case.get_by_role("radio", name=choice, exact=True)
+        radio.click()
+        expect(radio).to_be_checked()
+        result = case.get_by_role("status")
+        visible_result = result.locator(":scope > div:visible")
+        expect(visible_result).to_have_count(1)
+        expect(visible_result).to_contain_text(expected)
+
+    trip = select_case(0)
+    assert ("heurística" if es else "heuristic") in trip.inner_text().lower()
+    assert "mutation testing" in trip.inner_text().lower()
+    expect(trip.get_by_role("radio", name="24 h")).to_be_checked()
+    check_result(trip, "23 h", "Ambas cobran" if es else "Both charge")
+    check_result(trip, "24 h", "La prueba detecta" if es else "The test catches")
+    check_result(trip, "25 h", "Ambas permiten" if es else "Both allow")
+
+    payment = select_case(1)
+    check_result(payment, "Solo pedido" if es else "Order only", "1/1")
+    check_result(payment, "Pedido y cobros" if es else "Order and charges", "1/2")
+
+    agents = select_case(2)
+    for name in ("Portable Work Method", "Portable QA Harness"):
+        assert name in agents.inner_text()
+    stages = ("Diseño", "Revisión", "Evidencia") if es else ("Design", "Review", "Evidence")
+    for stage, step in zip(stages, ("01", "03", "05")):
+        check_result(agents, stage, step)
+    picker.first.click()
+    expect(trip.get_by_role("radio", name="25 h")).to_be_checked()
+
+
 def check_page(page, path, width):
     language, peer, work, method, contact = PAGES[path]
     page.set_viewport_size({"width": width, "height": 850})
@@ -55,8 +111,7 @@ def check_page(page, path, width):
     for tool in ("Codex", "Gentle AI", "Engram", "Claude Code", "OpenCode"):
         assert tool in workflow_text, tool
 
-    cases = page.locator(f"{work} article")
-    assert cases.count() == 2
+    check_lab(page, language)
     assert not page.locator("body").evaluate(r"el => el.innerText.includes('\\n')")
     a11y = "#accesibilidad" if language == "es" else "#accessibility"
     page.locator(f'main a[href="{a11y}"]').click()
@@ -70,14 +125,8 @@ def check_page(page, path, width):
     assert any(goal in line and "WCAG" in line for line in accessibility.splitlines())
     hobby = "trekking" if language == "es" else "hike"
     assert hobby in page.locator(".about").inner_text()
-    label = "Simulated" if language == "en" else "simulado"
-    for case in cases.all():
-        assert label in case.inner_text()
-    heuristic = "heurística" if language == "es" else "heuristic"
-    assert heuristic in cases.first.inner_text().lower()
-    assert "mutation testing" in cases.last.inner_text().lower()
     assert not page.locator('a[href^="mailto:"], a[href^="tel:"]').count()
-    for section in page.locator("details").all():
+    for section in page.locator("details:visible").all():
         summary = section.locator("summary")
         summary.focus()
         if section.get_attribute("open") is None:

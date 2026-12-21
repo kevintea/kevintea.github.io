@@ -203,6 +203,7 @@ p {
 }
 
 .portfolio {
+  --warning: #ffbd90;
   --surface: #0b1c1d;
   --surface-raised: #102728;
   --ink: #f3f5ec;
@@ -215,6 +216,7 @@ p {
 
 .portfolio:has(.theme input:checked) {
   color-scheme: light;
+  --warning: #93431f;
   --surface: #f6f6ed;
   --surface-raised: #e8efe8;
   --ink: #132c2a;
@@ -392,21 +394,28 @@ summary:hover,
   grid-area: description;
 }
 
+.specialties {
+  margin: 0.8rem 0 0;
+  font-size: clamp(0.83rem, 1.16vw, 0.98rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
 .hero-lede {
   max-width: 29em;
-  font-size: clamp(1.05rem, 1.45vw, 1.24rem);
-  margin-block: 1.35rem 2rem;
+  font-size: clamp(1.04rem, 1.35vw, 1.15rem);
+  margin-block: 1rem 1.7rem;
   color: var(--ink-muted);
 }
 
-.hero-lede a {
+.specialties a {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 0.18em;
 }
 
-.hero-lede a:hover {
+.specialties a:hover {
   color: var(--accent);
 }
 
@@ -529,7 +538,7 @@ a:hover .out {
   line-height: 1.75;
 }
 
-.cases {
+.work-intro {
   display: block;
 }
 
@@ -537,9 +546,6 @@ a:hover .out {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 8%;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
-  border-bottom: 1px solid var(--line);
 }
 
 .workflows p + p {
@@ -594,48 +600,217 @@ a:hover .out {
   text-wrap: balance;
 }
 
-.cases > h2 {
-  max-width: 26ch;
-  font-size: clamp(2rem, 3.5vw, 3.1rem);
+.lab {
+  display: block;
+  background: url('/assets/trail.svg') right 0 top clamp(3rem, 6vw, 5.5rem) / 29% auto no-repeat;
 }
 
-.scenario-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 2.8rem;
+.lab h2 {
+  max-width: 100%;
+  font-size: clamp(2.5rem, 4.6vw, 4.2rem);
 }
 
-.scenario-list article:first-child {
-  padding-right: 10%;
-  border-right: 1px solid var(--line);
+.lab fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.scenario-list article + article {
-  padding-left: 10%;
+.case-picker legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-.scenario-list h3 {
-  font-family: var(--font-display);
-  margin-block: 1.25rem 0.9rem;
-  font-weight: 500;
-  font-size: clamp(1.8rem, 2.6vw, 2.35rem);
-}
-
-.case-type {
+.options-row {
   display: flex;
-  gap: 0.65rem;
-  align-items: center;
-  font-size: 0.87rem;
+  align-items: stretch;
 }
 
-.case-type svg,
-.scenario-list summary {
+.options-row label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.45rem 0.65rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.options-row input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.options-row label:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.options-row label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+.case-picker .options-row {
+  gap: 2rem;
+  margin-block: 2rem 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.case-picker label {
+  gap: 0.6rem;
+  padding: 0.85rem 0.3rem;
+  border-bottom: 2px solid transparent;
+}
+
+.case-picker label:has(:checked) {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.lab article {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr;
+  align-items: start;
+  gap: 8%;
+}
+
+/* Each native radio group controls one case or one simulated result. */
+.case-picker:has([value="trip"]:not(:checked)) ~ #trip,
+.case-picker:has([value="pay"]:not(:checked)) ~ #pay,
+.case-picker:has([value="agents"]:not(:checked)) ~ #agents,
+.options-row:has(label:nth-child(1) input:not(:checked)) + [role="status"] > :nth-child(1),
+.options-row:has(label:nth-child(2) input:not(:checked)) + [role="status"] > :nth-child(2),
+.options-row:has(label:nth-child(3) input:not(:checked)) + [role="status"] > :nth-child(3) {
+  display: none;
+}
+
+.lab-story h3 {
+  margin-block: 1.1rem;
+  font: 500 clamp(2.1rem, 3.3vw, 3rem)/1.08 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.lab .lab-story .technique {
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.lab-story .inspiration {
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+.lab-story details {
+  margin-top: 1rem;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.lab-story summary {
   color: var(--accent);
 }
 
-.scenario-list details {
-  border-bottom: none;
+.demo {
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface-raised);
+}
+
+.demo legend {
+  margin-bottom: 1rem;
   padding: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.demo .options-row {
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.demo label {
+  flex: 1;
+  text-align: center;
+  border-radius: 0.4rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.demo label:has(:checked) {
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.demo dl {
+  margin-block: 1rem;
+  font-size: 0.95rem;
+}
+
+.demo dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo code {
+  display: inline-block;
+  margin-left: 0.35rem;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font: 0.92em ui-monospace, Consolas, monospace;
+}
+
+.demo dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.demo .alert {
+  color: var(--warning);
+}
+
+.demo [role="status"] p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.demo strong {
+  display: block;
+  color: var(--accent);
+  font-weight: 700;
+  margin-block: 1.2rem 0.15rem;
+}
+
+@media (forced-colors: active) {
+  .options-row label:has(:checked) {
+    outline: 2px solid Highlight;
+    text-decoration: underline;
+  }
 }
 
 .work-links {
@@ -647,11 +822,7 @@ a:hover .out {
   padding-bottom: 0.5rem;
 }
 
-.scenario-list summary {
-  margin-top: 0.85rem;
-}
-
-.scenario-list summary,
+.lab-story summary,
 .work summary {
   justify-content: flex-start;
   font-size: 1rem;
@@ -893,20 +1064,39 @@ details p {
     padding-left: 3.25rem;
   }
 
-  .scenario-list {
-    grid-template-columns: 1fr;
-    margin-top: 2rem;
-    gap: 1.75rem;
+  .lab {
+    background: none;
   }
 
-  .scenario-list article:first-child {
-    padding: 0 0 1.25rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .lab article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
 
-  .scenario-list article + article {
-    padding: 0;
+  .case-picker .options-row {
+    gap: 0.3rem;
+    margin-block: 1.25rem 1.75rem;
+  }
+
+  .case-picker label {
+    flex: 1;
+    padding-inline: 0;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+  }
+
+  .demo label {
+    padding-inline: 0.25rem;
+    font-size: 0.82rem;
+  }
+
+  .demo code {
+    display: block;
+    margin: 0;
+  }
+
+  .lab-story details {
+    margin-top: 0.6rem;
   }
 
   .experience h2 {
@@ -927,6 +1117,23 @@ details p {
 }
 
 @media (max-width: 24rem) {
+  .case-picker label {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .nav-links {
+    font-size: 0.73rem;
+  }
+
+  .demo {
+    padding: 1rem;
+  }
+
+  .demo label {
+    font-size: 0.76rem;
+  }
+
   .hero-actions a,
   .contact-links a {
     font-size: 0.84rem;
