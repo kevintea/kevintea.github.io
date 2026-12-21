@@ -9,8 +9,8 @@ testing and automation. A Playwright workshop example links directly to the test
 the existing assertions from a proposed follow-up. The site uses semantic HTML and CSS without
 a build step or JavaScript.
 
-[Psynaps](./index.html#psynaps) is the featured product. Kevin describes his own release
-responsibilities. Usage figures come from [Psynaps](https://psynaps.app/) and are static.
+The [featured case](./index.html#psynaps) describes how psychologists use [Psynaps](https://psynaps.app/)
+in their practices and how Kevin decides when a change is ready to ship.
 
 [Household Budget](./index.html#budget) illustrates an installment rounding test from the
 expense manager project with synthetic amounts. Switch between the original and mutated
@@ -58,9 +58,8 @@ pruebas asistidas por IA y automatización. Un ejemplo del taller de Playwright 
 la prueba y distingue las verificaciones actuales de una posible ampliación.
 El sitio utiliza HTML semántico y CSS sin compilación ni JavaScript.
 
-[Psynaps](./es/index.html#psynaps) es el producto destacado. Kevin explica su papel en las
-decisiones de salida a producción. Las cifras de uso son estáticas y provienen de
-[Psynaps](https://psynaps.app/).
+El [caso destacado](./es/index.html#psynaps) muestra cómo usan [Psynaps](https://psynaps.app/)
+los psicólogos en sus consultorios y cómo decide Kevin si un cambio está listo para salir a producción.
 
 [Presupuesto del hogar](./es/index.html#budget) muestra una prueba de redondeo de cuotas del
 gestor de gastos con importes ficticios. Usá las flechas para alternar entre el cálculo

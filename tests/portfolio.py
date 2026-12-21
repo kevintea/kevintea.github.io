@@ -37,9 +37,12 @@ def check_psynaps(page, language):
     assert page.url.endswith("#psynaps")
     expect(case.get_by_role("heading", name="Psynaps", exact=True)).to_be_in_viewport()
     assert case.bounding_box()["y"] >= page.locator("header").bounding_box()["height"]
-    expect(case.locator('a[href="https://psynaps.app/"]')).to_be_visible()
-    counts = ["+300", "+60.000", "+12.000"] if es else ["300+", "60,000+", "12,000+"]
-    expect(case.locator("dd")).to_have_text(counts)
+    assert case.locator("dl").count() == 0, "Keep product usage qualitative"
+    usage = "psicólogos de Argentina usan Psynaps" if es else "psychologists in Argentina use Psynaps"
+    assert usage.lower() in case.inner_text().lower()
+    link = case.get_by_role("link", name="Conocer Psynaps" if es else "Visit Psynaps")
+    expect(link).to_be_visible()
+    expect(link).to_have_attribute("href", "https://psynaps.app/")
     topics = (["Producto", "Calidad", "Operación", "IA responsable"] if es
               else ["Product", "Quality", "Operations", "Responsible AI"])
     expect(case.locator("summary")).to_have_text(topics)
