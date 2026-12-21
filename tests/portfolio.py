@@ -229,11 +229,31 @@ def check_typography(page):
     ), "Each navigation label needs to fit on one line at 13px or larger"
 
 
+def check_home_emblem(page, path, language):
+    label = "Kevin Tea, inicio" if language == "es" else "Kevin Tea, home"
+    home = page.get_by_role("link", name=label, exact=True)
+    assert home.get_attribute("href") == path
+    assert home.locator('svg[aria-hidden="true"]').is_visible(), "Missing coastal emblem"
+    assert not home.inner_text().strip(), "The emblem replaces the initials"
+
+
+def check_portrait(page):
+    photo = page.locator(".portrait")
+    assert photo.evaluate("el => getComputedStyle(el).objectPosition") == "0% 50%"
+    assert photo.evaluate("el => getComputedStyle(el).boxShadow") == "none"
+    assert page.locator(".portrait-wrap").evaluate(
+        """el => ['::before', '::after'].every(pseudo =>
+            !getComputedStyle(el, pseudo).backgroundImage.includes('tide.svg'))"""
+    ), "The portrait should not have a separate decorative arch"
+
+
 def check_page(page, path, width):
     language, peer, work, method, contact = PAGES[path]
     page.set_viewport_size({"width": width, "height": 850})
     page.goto(ORIGIN + path)
     assert page.locator("html").get_attribute("lang") == language
+    check_home_emblem(page, path, language)
+    check_portrait(page)
     icon = page.locator('link[rel="icon"]').get_attribute("href")
     assert icon.startswith("/assets/favicon.png?"), "Use a fresh URL for the coastal icon"
     assert page.evaluate(

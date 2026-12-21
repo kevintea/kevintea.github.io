@@ -213,7 +213,8 @@ p {
   --accent: #89dfc3;
   --line: #2c4342;
   --max-width: 70rem;
-  background: radial-gradient(ellipse 39rem 33rem at 76% 19rem, #1b403d70, transparent), var(--surface);
+  --sun: #ffe0a0;
+  background: var(--surface);
 }
 
 .portfolio:has(.theme input:checked) {
@@ -225,7 +226,7 @@ p {
   --ink-muted: #435e58;
   --accent: #12624f;
   --line: #c6d5cc;
-  background: var(--surface);
+  --sun: #b46214;
 }
 
 .portfolio a {
@@ -280,12 +281,15 @@ p {
 }
 
 .brand {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
   margin-right: auto;
-  font: 600 2.1rem/1 var(--font-display);
-  letter-spacing: -0.06em;
+  border-radius: 50%;
+  color: var(--accent);
 }
 
-.brand span,
 .role,
 .portfolio .section-index,
 .nav a:hover,
@@ -479,7 +483,7 @@ a:hover .out {
   height: auto;
   aspect-ratio: 0.83;
   object-fit: cover;
-  object-position: 30% center;
+  object-position: left center;
   border-radius: 50% 50% 0.6rem 0.6rem / 41.5% 41.5% 0.6rem 0.6rem;
 }
 
@@ -487,9 +491,8 @@ a:hover .out {
   position: absolute;
   z-index: -1;
   content: '';
-  inset: -8% -24% 2%;
-  mask-image: linear-gradient(to right, transparent, black 16% 81%, transparent 89%);
-  background: url('/assets/tide.svg') center / contain no-repeat;
+  inset: -18%;
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
 }
 
 .portrait-wrap figcaption {
@@ -497,7 +500,7 @@ a:hover .out {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding-top: 1rem;
+  padding-top: 1.15rem;
   color: var(--ink-muted);
   font-size: 0.82rem;
   font-weight: 500;
@@ -1340,8 +1343,9 @@ details p {
     border-radius: 50%;
   }
 
-  .portrait-wrap::before {
-    inset: -9%;
+  .brand svg {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
   .portrait-wrap figcaption {
