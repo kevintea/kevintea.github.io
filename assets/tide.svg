@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" fill="none" stroke="#56a68f">
+  <defs>
+    <path id="tide" d="M8 380 C132 373 65 80 222 97 S467 440 551 266"/>
+    <g id="set">
+      <use href="#tide"/>
+      <use href="#tide" transform="translate(0 7)"/>
+      <use href="#tide" transform="translate(0 14)"/>
+      <use href="#tide" transform="translate(0 21)"/>
+      <use href="#tide" transform="translate(0 28)"/>
+    </g>
+    <linearGradient id="fade">
+      <stop stop-color="#56a68f" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#56a68f"/>
+      <stop offset=".8" stop-color="#56a68f"/>
+      <stop offset="1" stop-color="#56a68f" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g opacity=".52" stroke="url(#fade)" stroke-width=".9">
+    <use href="#set"/>
+    <use href="#set" transform="translate(0 35)"/>
+    <use href="#set" transform="translate(0 70)"/>
+  </g>
+  <path d="M131 170a149 149 0 0 1 298 0" opacity=".7"/>
+  <path d="M450 42q2 24 19 25-17 2-19 25-2-23-19-25 17-1 19-25Z" fill="#85cbb2" stroke="none"/>
+  <path d="M475 30v22m-11-11h22" stroke-width="1.5"/>
+</svg>

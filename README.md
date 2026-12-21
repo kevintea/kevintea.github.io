@@ -4,9 +4,10 @@
 
 Personal website and professional portfolio for Kevin Tea, published with GitHub Pages.
 
-The site presents current work in QA automation, AI-assisted engineering, functional analysis,
-portable processes, and responsible delivery. It uses semantic HTML and vanilla CSS, with no build
-step or runtime dependencies.
+The portfolio introduces Kevin's approach to product risk, functional analysis, AI-assisted
+testing and automation. A Playwright workshop example links directly to the test and distinguishes
+the existing assertions from a proposed follow-up. The site uses semantic HTML and CSS without
+a build step or JavaScript.
 
 ## Structure
 
@@ -22,13 +23,24 @@ step or runtime dependencies.
 Serve the repository root with any static HTTP server. Root-relative paths intentionally mirror the
 GitHub Pages deployment at `https://kevintea.github.io/`.
 
+The sun and moon control switches the current page between dark and light. Each language page
+starts in dark mode. Expand the experience entries with a click or the keyboard.
+
+### Optional browser checks
+
+With Python 3.9+, Playwright for Python and Google Chrome installed, run
+`python -B tests/portfolio.py` from the repository root. The checks serve local files through
+Playwright's request interception and block external requests, including web fonts. They cover
+both languages at four widths, navigation, keyboard interaction and legacy links.
+
 ## Español
 
 Sitio personal y portfolio profesional de Kevin Tea, publicado con GitHub Pages.
 
-El sitio presenta el trabajo actual en automatización QA, ingeniería asistida por IA, análisis
-funcional, procesos portables y entrega responsable. Usa HTML semántico y CSS nativo, sin build ni
-dependencias de runtime.
+El portfolio presenta el enfoque de Kevin sobre riesgos de producto, análisis funcional,
+pruebas asistidas por IA y automatización. Un ejemplo del taller de Playwright enlaza con
+la prueba y distingue las verificaciones actuales de una posible ampliación.
+El sitio utiliza HTML semántico y CSS sin compilación ni JavaScript.
 
 ### Estructura
 
@@ -43,3 +55,13 @@ dependencias de runtime.
 
 Servir la raíz del repositorio con cualquier servidor HTTP estático. Las rutas absolutas reflejan
 intencionalmente el despliegue de GitHub Pages en `https://kevintea.github.io/`.
+
+El control del sol y la luna cambia el tema de la página actual. Cada idioma comienza en modo
+oscuro. Los apartados de experiencia se pueden desplegar con un clic o con el teclado.
+
+### Pruebas opcionales de navegador
+
+Con Python 3.9 o posterior, Playwright para Python y Google Chrome instalados, ejecutar
+`python -B tests/portfolio.py` desde la raíz del repositorio. Playwright intercepta las
+solicitudes para servir los archivos locales y bloquea las externas, incluidas las fuentes web.
+Las pruebas cubren los dos idiomas en cuatro anchos, la navegación, el teclado y los enlaces anteriores.
