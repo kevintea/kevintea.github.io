@@ -78,7 +78,7 @@
           </figcaption>
         </figure>
         <div class="hero-copy">
-          <p class="hero-lede">Product goals and business risks guide what I test. I use AI to explore scenarios, automate tests with Playwright and check <a href="#accessibility">accessibility</a> by navigating with the keyboard.</p>
+          <p class="hero-lede">Product goals and business risks guide what I test. I design workflows for AI agents, automate tests with Playwright and check <a href="#accessibility">accessibility</a> by navigating with the keyboard.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">
               Explore my work <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -89,9 +89,33 @@
         </div>
       </section>
 
-      <section class="section cases" id="work" aria-labelledby="scenarios">
-        <p class="section-index">01 <span>/</span> Work</p>
-        <h2 id="scenarios">How I’d test it</h2>
+      <section class="section cases" id="work" aria-labelledby="workflow-title">
+        <div class="workflows">
+          <div>
+            <p class="section-index">01 <span>/</span> Work</p>
+            <h2 id="workflow-title">My AI workflows</h2>
+            <p>I built and maintain two projects on GitHub to adapt AI workflows to each team’s business rules. They help the team trace each requirement to the test that verifies it.</p>
+            <p>I mainly use <strong>Codex with Gentle AI and Engram</strong>. I also work with Claude Code and OpenCode.</p>
+          </div>
+          <div class="projects">
+            <div>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+              </svg>
+              <h3>Portable Work Method</h3>
+              <p>Before implementing a change, I document the problem we’re solving, the scope of the work and the evidence we’ll need to call it done.</p>
+              <p class="sequence">Context → Spec → Work → Evidence</p>
+            </div>
+            <div>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                <path d="m2 6 2 2 4-5m3 3h11M2 16l2 2 4-5m3 3h11" />
+              </svg>
+              <h3>Portable QA Harness</h3>
+              <p>I coordinate agents that run tests and review changes. I keep automated results separate from review findings and record the next step so work can continue in another session.</p>
+            </div>
+          </div>
+        </div>
+        <h2 id="scenarios">How I test a business rule</h2>
         <div class="scenario-list">
           <article>
             <p class="case-type">
@@ -101,8 +125,8 @@
             <h3>What time does the hike start?</h3>
             <p>A hiker books a guided walk from another country. The booking page says 8 am in their home time zone. The email uses local time at the trailhead. They could miss the departure.</p>
             <details open>
-              <summary>How I’d investigate</summary>
-              <p>I’d agree with the tour operator on a single reference time. Then I’d use Playwright to simulate two time zones and compare the times and dates on the booking page, the email and the calendar invite.</p>
+              <summary>Heuristic testing</summary>
+              <p>What changes at midnight? I’d agree with the operator on which time the hiker should see. Then I’d use Playwright to simulate two time zones where the same hike falls on different dates and compare the booking, email and calendar invite.</p>
             </details>
           </article>
           <article>
@@ -113,8 +137,8 @@
             <h3>One order, two charges?</h3>
             <p>A payment goes through, but the confirmation never arrives. A shopper tries again. The store risks a duplicate charge and a support request.</p>
             <details open>
-              <summary>How I’d investigate</summary>
-              <p>I’d ask AI for failure scenarios, then prioritize the lost confirmation. With a simulated payment provider, I’d replay the attempt and check for one order, one charge and a clear status for the shopper.</p>
+              <summary>Mutation testing</summary>
+              <p>I’d simulate a retry and check for a single charge. Then I’d remove the condition that prevents a second charge in a copy of the code. If the test still passed, I’d investigate what it was actually checking.</p>
             </details>
           </article>
         </div>
@@ -159,12 +183,12 @@
         <div class="disciplines">
           <details open>
             <summary>Functional analysis</summary>
-            <p>I work with product teams to turn a requirement into examples. We agree on the expected behavior, the edge cases and what could go wrong.</p>
+            <p>I work with product teams to turn requirements into examples and prioritize failures by their impact. I review current quality standards and adapt the tests to each business’s rules.</p>
             <p class="tools">Exploratory testing · Acceptance criteria · Accessibility</p>
           </details>
           <details>
             <summary>Test automation</summary>
-            <p>I automate critical paths in the browser and at the API level. I use reusable fixtures and synthetic data so tests can run independently.</p>
+            <p>I build and maintain browser and API tests with synthetic data. I experiment with techniques like mutation testing to see if the suite catches changes that break a business rule.</p>
             <p class="tools">Playwright · TypeScript · JavaScript · Node.js</p>
           </details>
           <details>
@@ -173,9 +197,9 @@
             <p class="tools">GitHub Actions · CI/CD · Git</p>
           </details>
           <details>
-            <summary>AI-assisted testing</summary>
-            <p>I use AI to propose scenarios that I might have missed. I check them against the business rules and decide which risks justify an automated test.</p>
-            <p class="tools">Test design · Review · Data privacy</p>
+            <summary>Agent orchestration</summary>
+            <p>I create agents, instructions and custom skills to automate development workflows from start to finish. I coordinate risk analysis, implementation and test generation, then review the code and verify the result against acceptance criteria.</p>
+            <p class="tools">Codex · Gentle AI · Engram · Claude Code · OpenCode</p>
           </details>
         </div>
       </section>

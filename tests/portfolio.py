@@ -47,6 +47,14 @@ def check_page(page, path, width):
     assert page.locator('a[href="https://www.linkedin.com/in/kevintea/"]').first.is_visible()
     assert page.locator('a[href="https://github.com/kevintea"]').first.is_visible()
     assert page.locator('a[href*="registro.spec.ts#L46"]').is_visible()
+    workflows = page.locator(f"{work} .workflows")
+    assert workflows.is_visible(), "Personal workflows should lead the work section"
+    for name in ("Portable Work Method", "Portable QA Harness"):
+        assert workflows.get_by_role("heading", name=name).is_visible(), name
+    workflow_text = workflows.inner_text()
+    for tool in ("Codex", "Gentle AI", "Engram", "Claude Code", "OpenCode"):
+        assert tool in workflow_text, tool
+
     cases = page.locator(f"{work} article")
     assert cases.count() == 2
     assert not page.locator("body").evaluate(r"el => el.innerText.includes('\\n')")
@@ -65,6 +73,9 @@ def check_page(page, path, width):
     label = "Simulated" if language == "en" else "simulado"
     for case in cases.all():
         assert label in case.inner_text()
+    heuristic = "heurística" if language == "es" else "heuristic"
+    assert heuristic in cases.first.inner_text().lower()
+    assert "mutation testing" in cases.last.inner_text().lower()
     assert not page.locator('a[href^="mailto:"], a[href^="tel:"]').count()
     for section in page.locator("details").all():
         summary = section.locator("summary")
@@ -76,6 +87,7 @@ def check_page(page, path, width):
         assert not section.locator("p").first.is_visible()
     page.locator(f'main a[href="{work}"]').first.click()
     assert page.url == ORIGIN + path + work
+    expect(workflows.locator("h2")).to_be_in_viewport()
     assert page.locator(work).bounding_box()["y"] >= page.locator("header").bounding_box()["height"]
     page.locator(f'nav a[href="{contact}"]').click()
     assert page.url == ORIGIN + path + contact

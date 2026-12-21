@@ -533,6 +533,72 @@ a:hover .out {
   display: block;
 }
 
+.workflows {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 8%;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.workflows p + p {
+  margin-top: 1rem;
+}
+
+.workflows strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.projects > div {
+  position: relative;
+  padding-left: 3.75rem;
+}
+
+.projects > div:first-child {
+  padding-bottom: 2.25rem;
+}
+
+.projects > div:first-child::after {
+  position: absolute;
+  content: '';
+  top: 2.75rem;
+  bottom: 0.5rem;
+  left: 1.25rem;
+  border-left: 1px dashed var(--line);
+}
+
+.projects .icon {
+  position: absolute;
+  top: -0.25rem;
+  left: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--accent);
+}
+
+.projects h3 {
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+}
+
+.workflows .projects .sequence {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.cases > h2 {
+  max-width: 26ch;
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+}
+
 .scenario-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -816,6 +882,15 @@ details p {
   .portfolio main,
   .section {
     scroll-margin-top: 6.5rem;
+  }
+
+  .workflows {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .projects > div {
+    padding-left: 3.25rem;
   }
 
   .scenario-list {

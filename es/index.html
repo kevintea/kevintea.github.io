@@ -81,7 +81,7 @@
           </figcaption>
         </figure>
         <div class="hero-copy">
-          <p class="hero-lede">Analizo el producto y los riesgos del negocio para decidir qué probar. Uso IA para explorar escenarios, automatizo con Playwright y pruebo la <a href="#accesibilidad">accesibilidad</a> con el teclado.</p>
+          <p class="hero-lede">Analizo el producto y los riesgos del negocio para decidir qué probar. Diseño flujos de trabajo con agentes de IA, automatizo con Playwright y evalúo la <a href="#accesibilidad">accesibilidad</a> con el teclado.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#trabajo">
               Ver mi trabajo <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -92,9 +92,33 @@
         </div>
       </section>
 
-      <section class="section cases" id="trabajo" aria-labelledby="scenarios">
-        <p class="section-index">01 <span>/</span> Trabajo</p>
-        <h2 id="scenarios">Cómo lo probaría</h2>
+      <section class="section cases" id="trabajo" aria-labelledby="workflow-title">
+        <div class="workflows">
+          <div>
+            <p class="section-index">01 <span>/</span> Trabajo</p>
+            <h2 id="workflow-title">Mis flujos con IA</h2>
+            <p>Creé dos proyectos que mantengo en GitHub para adaptar el trabajo de los agentes a las reglas de cada negocio. Así, el equipo puede seguir cada requisito hasta la prueba que lo valida.</p>
+            <p>Trabajo principalmente con <strong>Codex, Gentle AI y Engram</strong>. También uso Claude Code y OpenCode.</p>
+          </div>
+          <div class="projects">
+            <div>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+              </svg>
+              <h3>Portable Work Method</h3>
+              <p>Antes de implementar un cambio, dejo por escrito qué problema resolvemos, hasta dónde llega la tarea y qué evidencia necesitamos para darla por terminada.</p>
+              <p class="sequence">Contexto → Especificación → Trabajo → Evidencia</p>
+            </div>
+            <div>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                <path d="m2 6 2 2 4-5m3 3h11M2 16l2 2 4-5m3 3h11" />
+              </svg>
+              <h3>Portable QA Harness</h3>
+              <p>Coordino agentes que ejecutan pruebas y revisan cambios. Separo los resultados automáticos de los hallazgos de revisión y registro el próximo paso para poder retomar el trabajo en otra sesión.</p>
+            </div>
+          </div>
+        </div>
+        <h2 id="scenarios">Cómo pruebo una regla de negocio</h2>
         <div class="scenario-list">
           <article>
             <p class="case-type">
@@ -104,8 +128,8 @@
             <h3>¿A qué hora empieza el trekking?</h3>
             <p>Al reservar una caminata desde otro país, la web muestra la hora del viajero y el correo, la hora del destino. Esa diferencia puede hacer que se pierda la salida.</p>
             <details open>
-              <summary>Cómo lo investigaría</summary>
-              <p>Acordaría con el operador qué horario mostrar. Con Playwright simularía dos husos horarios y compararía la fecha y la hora de la reserva, el correo y la invitación del calendario.</p>
+              <summary>Exploración heurística</summary>
+              <p>¿Qué cambia al cruzar la medianoche? Acordaría con el operador qué hora debe ver el viajero. Con Playwright simularía dos husos horarios en los que la misma salida cae en días distintos y compararía la reserva, el correo y el calendario.</p>
             </details>
           </article>
           <article>
@@ -116,8 +140,8 @@
             <h3>¿Un pedido y dos cobros?</h3>
             <p>El pago se procesa, pero la confirmación nunca llega. La persona vuelve a intentarlo. La tienda se arriesga a cobrarle dos veces y recibir un reclamo.</p>
             <details open>
-              <summary>Cómo lo investigaría</summary>
-              <p>Le pediría a la IA que proponga escenarios de fallo. Para este caso, simularía la pérdida de la respuesta y repetiría el intento. Verificaría que quede un solo pedido, un único cobro y un estado claro para quien compró.</p>
+              <summary lang="en">Mutation testing</summary>
+              <p>Simularía un reintento y verificaría que haya un solo cobro. Después, en una copia del código, quitaría la condición que impide cobrar dos veces. Si la prueba sigue pasando, revisaría qué está comprobando realmente.</p>
             </details>
           </article>
         </div>
@@ -162,12 +186,12 @@
         <div class="disciplines">
           <details open>
             <summary>Análisis funcional</summary>
-            <p>Trabajo con el equipo de producto para llevar cada requisito a ejemplos concretos. Acordamos qué debería pasar, qué casos límite hay y qué podría salir mal.</p>
+            <p>Con el equipo de producto traduzco los requisitos en ejemplos y priorizo los fallos por su impacto. Reviso los estándares de calidad vigentes y adapto las pruebas a las reglas de cada negocio.</p>
             <p class="tools">Pruebas exploratorias · Criterios de aceptación · Accesibilidad</p>
           </details>
           <details>
             <summary>Automatización de pruebas</summary>
-            <p>Automatizo los recorridos críticos en el navegador y en la API. Uso datos sintéticos y configuraciones reutilizables para que cada prueba pueda correr por separado.</p>
+            <p>Creo y mantengo pruebas de navegador y API con datos sintéticos. Experimento con técnicas como las pruebas de mutación para saber si la suite detecta cambios que rompen una regla del negocio.</p>
             <p class="tools">Playwright · TypeScript · JavaScript · Node.js</p>
           </details>
           <details>
@@ -176,9 +200,9 @@
             <p class="tools">GitHub Actions · CI/CD · Git</p>
           </details>
           <details>
-            <summary>Pruebas asistidas por IA</summary>
-            <p>Uso IA para proponer escenarios que se me podrían escapar. Los comparo con las reglas del negocio y decido qué riesgos justifican una prueba automática.</p>
-            <p class="tools">Diseño de pruebas · Revisión · Privacidad de datos</p>
+            <summary>Orquestación de agentes</summary>
+            <p>Creo agentes, instrucciones y skills propias para automatizar flujos de desarrollo completos. Coordino el análisis de riesgos, la implementación y la generación de pruebas. Reviso el código y valido el resultado contra los criterios de aceptación.</p>
+            <p class="tools">Codex · Gentle AI · Engram · Claude Code · OpenCode</p>
           </details>
         </div>
       </section>
