@@ -52,6 +52,29 @@ def check_psynaps(page, language):
         expect(detail.locator("p")).to_be_hidden()
 
 
+def check_budget(page, language):
+    es = language == "es"
+    page.locator('#psynaps a[href="#budget"]').press("Enter")
+    budget = page.locator("#psynaps + #budget")
+    title = "Presupuesto del hogar" if es else "Household Budget"
+    expect(budget.get_by_role("heading", name=title)).to_be_in_viewport()
+    expect(budget).to_contain_text("Datos ficticios" if es else "Sample data")
+    options = budget.get_by_role("radio")
+    expect(options).to_have_count(2)
+    result = budget.locator('[role="status"] > div:visible')
+    for index, key in [(0, None), (1, "ArrowRight"), (0, "ArrowLeft")]:
+        if key:
+            options.nth(1 - index).press(key)
+        expect(options.nth(index)).to_be_checked()
+        expect(result).to_have_count(1)
+        expect(result).to_have_attribute("id", options.nth(index).get_attribute("aria-controls"))
+        amounts = ["3.34", "3.34", "3.33", "10.01"] if not index else ["3.34"] * 3 + ["10.02"]
+        if es:
+            amounts = [amount.replace(".", ",") for amount in amounts]
+        expect(result.locator("dd")).to_have_text(amounts)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_method(page, language):
     es = language == "es"
     assert ("cientos de pruebas" if es else "hundreds of tests") in page.locator(".hero-lede").inner_text()
@@ -200,6 +223,7 @@ def check_page(page, path, width):
         assert tool in workflow_text, tool
 
     check_psynaps(page, language)
+    check_budget(page, language)
     check_method(page, language)
     check_lab(page, language)
     check_notes(page, language)

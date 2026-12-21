@@ -128,13 +128,60 @@
         </dl>
         <div class="product-links">
           <a class="text-link" href="https://psynaps.app/">Cifras publicadas por Psynaps <svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" width="20" height="20"><path d="M5 19 19 5M6 5h13v13" /></svg></a>
-          <a class="text-link next" href="#trabajo">Ver mis proyectos de QA <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a class="text-link next" href="#budget">Presupuesto del hogar <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
         </div>
+      </section>
+
+      <section class="section budget" id="budget" aria-labelledby="budget-title">
+        <div>
+          <p class="section-index">02 <span>/</span> Proyecto personal · Gestor de gastos</p>
+          <h2 id="budget-title">Presupuesto del hogar</h2>
+          <p>Creé este gestor para organizar gastos individuales y compartidos en hogares de hasta cuatro personas. Una compra de diciembre en tres cuotas también afecta los presupuestos de enero y febrero.</p>
+          <h3>¿Dónde termina el último centavo?</h3>
+          <p>Para probar el redondeo, introduzco un error a propósito. Reparto un centavo de más y compruebo si la prueba detecta que las cuotas ya no suman el importe original.</p>
+        </div>
+        <div class="demo ledger">
+          <p class="tag">Datos ficticios · Prueba de mutación</p>
+          <fieldset>
+            <legend>Una compra de 10,01 en tres cuotas</legend>
+            <div class="options-row">
+              <label>
+                <input type="radio" name="split" aria-controls="split-exact" checked />
+                Cálculo original
+              </label>
+              <label>
+                <input type="radio" name="split" aria-controls="split-extra" />
+                Con mutación
+              </label>
+            </div>
+            <div role="status" aria-atomic="true">
+              <div id="split-exact">
+                <dl>
+                  <div><dt>Diciembre</dt><dd>3,34</dd></div>
+                  <div><dt>Enero</dt><dd>3,34</dd></div>
+                  <div><dt>Febrero</dt><dd>3,33</dd></div>
+                  <div><dt>Total</dt><dd>10,01</dd></div>
+                </dl>
+                <p>El total coincide. La última cuota queda un centavo por debajo de las otras dos.</p>
+              </div>
+              <div id="split-extra">
+                <dl>
+                  <div><dt>Diciembre</dt><dd>3,34</dd></div>
+                  <div><dt>Enero</dt><dd>3,34</dd></div>
+                  <div><dt>Febrero</dt><dd class="alert">3,34</dd></div>
+                  <div><dt>Total</dt><dd class="alert">10,02</dd></div>
+                </dl>
+                <p>La prueba falla, como debía. El total supera en un centavo el importe de la compra.</p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <a class="text-link next" href="#trabajo">Ver mis proyectos de QA <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
       </section>
 
       <section class="section work-intro" id="trabajo" aria-labelledby="workflow-title">
         <div class="workflows">
-          <p class="section-index">02 <span>/</span> Trabajo</p>
+          <p class="section-index">03 <span>/</span> Trabajo</p>
           <div class="section-heading">
             <h2 id="workflow-title">Mis proyectos de QA</h2>
             <p>Creé estos dos proyectos para trabajar con agentes de IA. Uso principalmente <strong>Codex, Gentle AI y Engram</strong>. También trabajo con Claude Code y OpenCode.</p>
@@ -170,7 +217,7 @@
       </section>
 
       <section class="section process" id="process" aria-labelledby="process-title">
-        <p class="section-index">03 <span>/</span> Cómo trabajo</p>
+        <p class="section-index">04 <span>/</span> Cómo trabajo</p>
         <div class="section-heading">
           <h2 id="process-title" lang="en">How I Engineer Quality</h2>
           <p>Caso simulado · Una reserva de trekking</p>
@@ -284,7 +331,7 @@
       </section>
 
       <section class="section lab" id="lab" aria-labelledby="lab-title">
-        <p class="section-index">04 <span>/</span> Casos simulados</p>
+        <p class="section-index">05 <span>/</span> Casos simulados</p>
         <h2 id="lab-title" lang="en">Quality Engineering Lab</h2>
         <fieldset class="case-picker">
           <legend>Elegí un caso simulado</legend>
@@ -475,7 +522,7 @@
 
       <section class="section work" id="accesibilidad" aria-labelledby="case">
         <div>
-          <p class="section-index">05 <span>/</span> Accesibilidad · a11y</p>
+          <p class="section-index">06 <span>/</span> Accesibilidad · a11y</p>
           <h2 id="case">¿Podés corregir el error solo con el teclado?</h2>
           <p>Uso axe y Lighthouse para detectar problemas de accesibilidad y hago pruebas manuales con el teclado.</p>
           <p>En el taller de Playwright, la prueba verifica qué mensajes aparecen al registrar dos veces el mismo correo. Yo también comprobaría dónde queda el foco y si puedo corregir el correo y volver a enviar el formulario sin usar el mouse.</p>
@@ -506,7 +553,7 @@
 
       <section class="section experience" id="metodo" aria-labelledby="practice">
         <div>
-          <p class="section-index">06 <span>/</span> Experiencia</p>
+          <p class="section-index">07 <span>/</span> Experiencia</p>
           <h2 id="practice">Del riesgo a la prueba</h2>
         </div>
         <div class="disciplines">
@@ -535,7 +582,7 @@
 
       <section class="section notes" id="notas" aria-labelledby="notes-title">
         <div>
-          <p class="section-index">07 <span>/</span> Apuntes</p>
+          <p class="section-index">08 <span>/</span> Apuntes</p>
           <h2 id="notes-title" lang="en">Field Notes</h2>
           <p>Preguntas que me hago cuando diseño pruebas, reviso el trabajo de un agente o recorro un producto con el teclado.</p>
           <svg class="compass" aria-hidden="true" viewBox="0 0 214 104" fill="none" stroke="currentColor">
@@ -594,7 +641,7 @@
 
       <section class="section about" id="sobre-mi" aria-labelledby="personal">
         <div>
-          <p class="section-index">08 <span>/</span> Sobre mí</p>
+          <p class="section-index">09 <span>/</span> Sobre mí</p>
           <h2 id="personal">De la costa a la montaña</h2>
           <p>Vivo en Mar del Plata. Me gusta viajar por el intercambio cultural, sobre todo por esas charlas con gente que ve el mundo de otra manera. Y aunque tengo el mar cerca, cuando puedo me escapo a la montaña a hacer trekking.</p>
         </div>
@@ -603,7 +650,7 @@
 
       <section class="section contact" id="contacto" aria-labelledby="reach">
         <div>
-          <p class="section-index">09 <span>/</span> Contacto</p>
+          <p class="section-index">10 <span>/</span> Contacto</p>
           <h2 id="reach">Hablemos de QA.</h2>
           <p>Busco oportunidades en Quality Engineering y QA Automation. Si estás armando un equipo, necesitás ayuda con una estrategia de pruebas o querés compartir ideas, escribime.</p>
         </div>

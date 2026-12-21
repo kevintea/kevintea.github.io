@@ -125,13 +125,60 @@
         </dl>
         <div class="product-links">
           <a class="text-link" href="https://psynaps.app/">Figures reported by Psynaps <svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" width="20" height="20"><path d="M5 19 19 5M6 5h13v13" /></svg></a>
-          <a class="text-link next" href="#work">Explore my QA projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a class="text-link next" href="#budget">Household Budget <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
         </div>
+      </section>
+
+      <section class="section budget" id="budget" aria-labelledby="budget-title">
+        <div>
+          <p class="section-index">02 <span>/</span> Personal project · Expense tracker</p>
+          <h2 id="budget-title">Household Budget</h2>
+          <p>I built this app to track personal and shared expenses for households of up to four people. A December purchase in three installments also affects the January and February budgets.</p>
+          <h3>Where does the last cent go?</h3>
+          <p>To test rounding, I introduce an error on purpose. I distribute one extra cent and check whether the test catches the difference between the installments and the original amount.</p>
+        </div>
+        <div class="demo ledger">
+          <p class="tag">Sample data · Mutation testing</p>
+          <fieldset>
+            <legend>Split 10.01 into three installments</legend>
+            <div class="options-row">
+              <label>
+                <input type="radio" name="split" aria-controls="split-exact" checked />
+                Original
+              </label>
+              <label>
+                <input type="radio" name="split" aria-controls="split-extra" />
+                With mutation
+              </label>
+            </div>
+            <div role="status" aria-atomic="true">
+              <div id="split-exact">
+                <dl>
+                  <div><dt>December</dt><dd>3.34</dd></div>
+                  <div><dt>January</dt><dd>3.34</dd></div>
+                  <div><dt>February</dt><dd>3.33</dd></div>
+                  <div><dt>Total</dt><dd>10.01</dd></div>
+                </dl>
+                <p>The total matches. The final installment is one cent lower than the other two.</p>
+              </div>
+              <div id="split-extra">
+                <dl>
+                  <div><dt>December</dt><dd>3.34</dd></div>
+                  <div><dt>January</dt><dd>3.34</dd></div>
+                  <div><dt>February</dt><dd class="alert">3.34</dd></div>
+                  <div><dt>Total</dt><dd class="alert">10.02</dd></div>
+                </dl>
+                <p>The test fails as intended. The total exceeds the purchase amount by one cent.</p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <a class="text-link next" href="#work">Explore my QA projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
       </section>
 
       <section class="section work-intro" id="work" aria-labelledby="workflow-title">
         <div class="workflows">
-          <p class="section-index">02 <span>/</span> Work</p>
+          <p class="section-index">03 <span>/</span> Work</p>
           <div class="section-heading">
             <h2 id="workflow-title">My QA projects</h2>
             <p>I built these two projects to work with AI agents. I mainly use <strong>Codex with Gentle AI and Engram</strong>. I also work with Claude Code and OpenCode.</p>
@@ -167,7 +214,7 @@
       </section>
 
       <section class="section process" id="process" aria-labelledby="process-title">
-        <p class="section-index">03 <span>/</span> My process</p>
+        <p class="section-index">04 <span>/</span> My process</p>
         <div class="section-heading">
           <h2 id="process-title" lang="en">How I Engineer Quality</h2>
           <p>Simulated case · A hiking reservation</p>
@@ -281,7 +328,7 @@
       </section>
 
       <section class="section lab" id="lab" aria-labelledby="lab-title">
-        <p class="section-index">04 <span>/</span> Simulated cases</p>
+        <p class="section-index">05 <span>/</span> Simulated cases</p>
         <h2 id="lab-title" lang="en">Quality Engineering Lab</h2>
         <fieldset class="case-picker">
           <legend>Choose a simulated case</legend>
@@ -472,7 +519,7 @@
 
       <section class="section work" id="accessibility" aria-labelledby="case">
         <div>
-          <p class="section-index">05 <span>/</span> Accessibility · a11y</p>
+          <p class="section-index">06 <span>/</span> Accessibility · a11y</p>
           <h2 id="case">Can you fix the error using only the keyboard?</h2>
           <p>I use axe and Lighthouse to find accessibility issues and test manually with the keyboard.</p>
           <p>The Playwright workshop test checks which messages appear when someone signs up twice with the same email. I’d also check where focus lands and whether I can correct the email and resubmit the form without a mouse.</p>
@@ -503,7 +550,7 @@
 
       <section class="section experience" id="method" aria-labelledby="practice">
         <div>
-          <p class="section-index">06 <span>/</span> Experience</p>
+          <p class="section-index">07 <span>/</span> Experience</p>
           <h2 id="practice">From risk to tests</h2>
         </div>
         <div class="disciplines">
@@ -532,7 +579,7 @@
 
       <section class="section notes" id="notes" aria-labelledby="notes-title">
         <div>
-          <p class="section-index">07 <span>/</span> Writing</p>
+          <p class="section-index">08 <span>/</span> Writing</p>
           <h2 id="notes-title" lang="en">Field Notes</h2>
           <p>Questions I ask when designing tests, reviewing an agent’s work or trying a product with a keyboard.</p>
           <svg class="compass" aria-hidden="true" viewBox="0 0 214 104" fill="none" stroke="currentColor">
@@ -591,7 +638,7 @@
 
       <section class="section about" id="about" aria-labelledby="personal">
         <div>
-          <p class="section-index">08 <span>/</span> About me</p>
+          <p class="section-index">09 <span>/</span> About me</p>
           <h2 id="personal">Beyond the coast</h2>
           <p>I live in Mar del Plata, Argentina. I love the conversations that happen when you travel and meet people who see the world differently. I have the ocean close by, but whenever I can, I head to the mountains for a hike.</p>
         </div>
@@ -600,7 +647,7 @@
 
       <section class="section contact" id="connect" aria-labelledby="reach">
         <div>
-          <p class="section-index">09 <span>/</span> Contact</p>
+          <p class="section-index">10 <span>/</span> Contact</p>
           <h2 id="reach">Let’s talk about QA.</h2>
           <p>I’m open to Quality Engineering and QA Automation roles. If you’re hiring, need help with a testing strategy or want to share ideas, let’s connect.</p>
         </div>

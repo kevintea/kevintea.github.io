@@ -548,6 +548,7 @@ a:hover .out {
   font-size: clamp(2.5rem, 4.6vw, 4.2rem);
 }
 
+.ledger fieldset,
 .process fieldset,
 .lab fieldset {
   min-width: 0;
@@ -836,6 +837,36 @@ a:hover .out {
 
 .product-links .text-link:first-child {
   font-size: 0.85rem;
+}
+
+.budget {
+  row-gap: 1.25rem;
+}
+
+.budget h3 {
+  margin-top: 1.8rem;
+}
+
+.budget .next {
+  grid-column: 1 / -1;
+}
+
+.ledger p.tag {
+  margin-bottom: 0.65rem;
+}
+
+.ledger dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger dl > div:nth-last-child(2) {
+  border-bottom-style: dashed;
+}
+
+.ledger dl > div:last-child {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .work-intro,

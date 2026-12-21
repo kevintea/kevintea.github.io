@@ -12,6 +12,10 @@ a build step or JavaScript.
 [Psynaps](./index.html#psynaps) is the featured product. Kevin describes his own release
 responsibilities. Usage figures come from [Psynaps](https://psynaps.app/) and are static.
 
+[Household Budget](./index.html#budget) illustrates an installment rounding test from the
+expense manager project with synthetic amounts. Switch between the original and mutated
+examples with arrow keys. The portfolio renders the expected outcomes locally.
+
 ## Structure
 
 - `/index.html`: canonical English version.
@@ -57,6 +61,10 @@ El sitio utiliza HTML semántico y CSS sin compilación ni JavaScript.
 [Psynaps](./es/index.html#psynaps) es el producto destacado. Kevin explica su papel en las
 decisiones de salida a producción. Las cifras de uso son estáticas y provienen de
 [Psynaps](https://psynaps.app/).
+
+[Presupuesto del hogar](./es/index.html#budget) muestra una prueba de redondeo de cuotas del
+gestor de gastos con importes ficticios. Usá las flechas para alternar entre el cálculo
+original y la mutación. El portfolio muestra los resultados esperados en forma local.
 
 ### Estructura
 
