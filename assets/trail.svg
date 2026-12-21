@@ -1,13 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 98" fill="none" stroke="#519e89" stroke-linecap="round" stroke-linejoin="round">
-  <g opacity=".68">
-    <circle cx="242" cy="31" r="18" stroke-width="1.3"/>
-    <path d="M242 3v4m-20 4 3 3m37-3-3 3m7 17h5m-53 0h-5"/>
-    <path d="M18 75 68 50l21 5 32-22 39 27m-53-17 10 2 4-4 5 6 10-2M201 50l10-5 20 13 28-12 23 15 14-4 26 11"/>
-    <path d="m63 80 31-14 9 2 40-17 32-34 47 49 36-7 33 13 13-2 24 7" stroke-width="1.7"/>
-    <path d="m151 43 12-3 5-8 6 6 6-4 9 9 5-6m-15-9 7 19 9 6 6 9m-28-21-6 11-18 7-15 14"/>
-    <path d="M2 85c50-4 70-4 101-10 76-15 95 14 149 0 26-7 57 4 86 5"/>
-    <path d="M29 92c41-7 88 2 110-9s58 10 108 3c30-4 53-2 75 3" opacity=".54"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 146" fill="none" stroke="#579d8d" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <title>Andean trail</title>
+  <defs>
+    <path id="pine" d="M0 0v-34m-4 8 4-9 4 9m-10 8 6-10 6 10m-14 9 8-11L8-9M-10-2 0-13 10-2"/>
+    <path id="bird" d="M0 0q5-2 9 3 4-6 11-5"/>
+  </defs>
+
+  <!-- Distant ridges and the rising sun. -->
+  <g stroke-width="1.1">
+    <path d="M211 46a23 23 0 1 1 39 16" fill="#d1ab71" fill-opacity=".10" stroke="#cba976" stroke-width="1.6"/>
+    <path d="M233 12V6m20 14 4-5m5 23h7m-57-18-4-5" stroke="#cba976"/>
+    <use href="#bird" x="72" y="40"/>
+    <use href="#bird" transform="translate(95 27) scale(.75)"/>
+    <path d="M12 87 62 61l11 4 33-23 20 13m-34 1 9-1 5-6 7 8 5-2m84 16 20-15 10 5 11-4 19 12 17-10 37 26 14-1 19 10" opacity=".82"/>
+    <path d="m248 76 14-7 22 15m-9-20 4 1 5 6 3-2 11 12"/>
   </g>
-  <path d="M86 88c36-16 48 5 77-5s-4-14 9-19 33-4 27-9" stroke-dasharray="2.5 4" stroke-width="1.7"/>
-  <circle cx="86" cy="88" r="2.5" fill="#519e89"/>
+
+  <!-- Snowfields, rock faces and foothills. -->
+  <path d="m55 89 5-3m19-9 3-2 11 1 25-18 12-4 14-15 5 2 16-27 17 27 6-4 12 15 12 7 16 19 15-4 28 13" stroke-width="2"/>
+  <path d="m121 58 10 1 6-3 6 2 6-11 7 4 9-37 6 34 7-4 8 13 7-2 9 11 7-2 8 6m-35-29-4 3m-29-3-3 10m42-14-3 12"/>
+  <path d="m165 33-3 24-14 24 20-16 3-13 7 18 7 5 12 12 12 3m-57-30-12 14-13 5-19 13m-2-18 19-9 7-1-23 16m18-6 12-10m54 1 13 14m-19-10 6 6m-54 7-5 6m31-14-8 10m-42 1-24 7" stroke-width="1.15"/>
+  <path d="M6 108q16-8 33-9m64-1c22-4 43-12 68-9 40 5 48 3 69-2 10-2 18 1 31 5m61 8q13 2 19 5M14 115q24-6 55-6c28 0 42-4 57-8m-42-13 3-1m167 18 16 1m35 1 4 1m18 2 13 3"/>
+  <path d="M184 96h49m-17 5h45m-91 4h31m-94 6h28m91 1h31" stroke-width="1.1"/>
+
+  <!-- A switchback descends into the foreground. -->
+  <path d="M156 136c18-15 71-12 61-20-9-7-77-3-75-12 1-6 30-7 26-14m18 47c16-9 54-12 45-22-8-10-74-5-82-11-4-4 26-9 19-14" stroke-width="1.8"/>
+  <g stroke-width="1.65">
+    <use href="#pine" transform="translate(49 109) scale(.84)"/>
+    <use href="#pine" transform="translate(71 109) scale(1.32)"/>
+    <use href="#pine" transform="translate(93 107) scale(.68)"/>
+    <use href="#pine" transform="translate(297 111) scale(.82)"/>
+    <use href="#pine" transform="translate(319 115) scale(1.22)"/>
+    <use href="#pine" transform="translate(279 110) scale(.62)"/>
+  </g>
+  <path d="M25 121c43-10 94-4 121 3m-60 3c19-2 34-1 47 2m99-4q39-8 81-2m-69-4q32-8 83-1m-65 12h27M109 115l-3-4m6 4 2-3m144 1-3-5m6 4 2-3" stroke-width="1.25"/>
 </svg>

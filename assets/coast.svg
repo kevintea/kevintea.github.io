@@ -1,35 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" fill="none" stroke="#579d8d" stroke-linecap="round" stroke-linejoin="round">
-  <!-- A coastal vignette, drawn in lines like the tide around the portrait. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" fill="none" stroke="#579d8d" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mar del Plata · La Rambla</title>
   <defs>
-    <path id="wave" d="M0 0q12-4 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/>
-    <path id="gull" d="M0 0q8-2 13 4Q17-3 25-3"/>
+    <g id="arch">
+      <path d="M0 0v-16a9 11 0 0 1 18 0V0M3 0v-15a6 8 0 0 1 12 0V0"/>
+      <path d="M-1-13h5m10 0h5M7-29h4l-1 5H8Z" stroke-width="1"/>
+    </g>
+    <g id="bay">
+      <path d="M0 0v-14h7V0m-9 0H9M3.5-13v12"/>
+      <path d="M0-25v-7l3.5-2.5L7-32v6m-8-6 4.5-3 4.5 3"/>
+    </g>
+    <path id="gull" d="M0 0q7-3 13 3 5-8 16-6"/>
   </defs>
-  <path d="M31 144h259m85 0h54M59 150h70m32 0h91m130 0h30"/>
-  <path d="M128 84a45 45 0 0 1 88 14" stroke-width="1.4"/>
-  <path d="m30 144 58-44 8 5 28-34 16 20 7-4 39 44 19-18 41-45 13 18 6-3 22 25"
-        stroke-width="1.7"/>
-  <path d="m51 140 34-29 8 5 31-45-9 34 9-3 24 30m-49-24 14 3 6 11m10-45 8 24
-           8 2 12 15m-66-12-6 17-11 11m109-6 8 8 14-23 4 6 37-51-13 38 9-3 26 30
-           m-63-1 19-21 10 5 6 11m15-40 5 16 9 7 8 16"/>
-  <path d="M53 144c2-12 70-2 64-11s-44 3-31-7" stroke-dasharray="3 3"/>
-  <use href="#gull" x="208" y="46"/>
-  <use href="#gull" x="240" y="64"/>
-  <use href="#gull" x="195" y="59" transform="translate(45 5) scale(.7)"/>
-  <g stroke-width="1.65">
-    <path d="m283 144 8-71h23l7 65m-33-65h29v-5h-29zm3-5V55h23v13m-26-13 14-10 15 10zm14-10V34"/>
-    <path d="M296 58v7m6-7v7m6-7v7m-20 25 27-9m-28 19 29-9m-30 30 32-11m-34 22 35-11"/>
-    <path d="M297 141v-10q4-4 8 0v8m17 1v-15h26v15m-30-15 17-11 18 11zm11 8h3m7 0h3"/>
-    <path d="M232 171l26-15 8 2 16-14 16-2 16-5 36 4 15 10 12 2 19 15 27 3"/>
+
+  <!-- The Atlantic and the sweep of Bristol beach. -->
+  <path d="M164 158h112"/>
+  <path d="M236 158a16 16 0 0 1 32 0" stroke="#cba976" fill="#d1ab71" fill-opacity=".1"/>
+  <path d="M190 140v20m-2-16-9 13h9zm5 4v9h6zm-17 17h21l4-4h-29z"/>
+  <use href="#gull" x="208" y="66"/>
+  <use href="#gull" transform="translate(249 52) scale(.82) rotate(-7)"/>
+  <use href="#gull" transform="translate(251 82) scale(.64)"/>
+  <path d="M206 164h20m9 0h29m-19 5h9m7 0h11m-105 1h21m-15 9q9-3 20 0t25-1 25 0m-43 9q14 3 29-1t35-1m-68 11h18m6-25h11m-73-8h10m-3 19h12" stroke-width="1.1"/>
+  <path d="M272 175c47-3 55 5 21 11-28 5-76 12-84 19m-22 4c26-4 40-3 95-11 130-19 54-27 19-28m-74 39c94-9 187-25 127-37m-41 28 123-9m-255 28 259-20m-170 18 138-11"/>
+  <path d="M288 202l5 3m62-9 8 4m-147 17 13 3m126-13 11 3m-62-6 9 3" stroke-width="1"/>
+
+  <!-- Curved arcade and mansard roof along the Rambla. -->
+  <path d="M276 169V117l7-2 9-19 16-4 10 3 5 6Q365 94 400 72l9-16 16 4 12 22v89M275 118l33-7 10 2q45-7 81-27l10-5 32 6M309 93v18m100-55v25"/>
+  <path d="M273 121l35-7 9 2q41-4 92-31l31 6m-166 49 34-5 10 1q44-4 91-18l31 3M274 143l34-4 10 1q45-3 91-17l31 3M272 166q88 0 138 3l33 1m-169 0 168 6"/>
+  <path d="M278 123v14m30-19v46m9-45v14m80-39v24m12-31v81m26-76v25M285 113l8-14 15-4 10 3m5 7q40-7 75-28m4-2 8-15 13 3 10 18" stroke-width="1.05"/>
+  <use href="#bay" transform="translate(291 134) scale(.8)"/>
+  <use href="#bay" transform="translate(323 131) scale(.78)"/>
+  <use href="#bay" transform="translate(337 129) scale(.84)"/>
+  <use href="#bay" transform="translate(353 126) scale(.95)"/>
+  <use href="#bay" transform="translate(371 122) scale(1.08)"/>
+  <use href="#bay" transform="translate(390 115) scale(1.12)"/>
+  <use href="#bay" transform="translate(418 115) scale(1.14)"/>
+  <use href="#arch" transform="translate(281 166) scale(.94 .8)"/>
+  <use href="#arch" transform="translate(312 166) scale(.78 .85)"/>
+  <use href="#arch" transform="translate(329 166) scale(.87 .94)"/>
+  <use href="#arch" transform="translate(347 166) scale(.96 1.04)"/>
+  <use href="#arch" transform="translate(367 167) scale(1.04 1.18)"/>
+  <use href="#arch" transform="translate(389 168) scale(1 1.37)"/>
+  <use href="#arch" transform="translate(413 169) scale(1.12 1.44)"/>
+
+  <!-- The sea lion on its stone plinth. -->
+  <g stroke-width="2">
+    <path d="M22 192C39 177 37 156 65 138c14-9 30-11 43-24 6-7 8-26 18-44 6-12 17-19 24-24 5-4 11-1 16-4l8-3q8-2 9 4c6 7 3 15-6 20-4 4 3 15 5 25 5 22-4 41-13 60-4 9-12 21-11 33 1 6 8 6 11 11h-18"/>
+    <path d="M153 135c-5 17-4 32-4 47 0 12-7 17-23 17h-16c-6 0-5-5 2-9 14-8 10-20 5-32-6-13 0-27 12-29 11-2 19 3 24 12"/>
+    <path d="M26 192q16-3 27-3c13 0 20 2 27 5 5 2 8-1 5-6-9-12-29-11-41-8m41 9 27 1M56 177c11-5 19-14 12-24m26 27c10-5 15-11 16-21"/>
+    <path d="M29 191l-17 5v22l124 10 49-13v-20l-16-3M12 196l124 9 49-10m-49 10v23"/>
   </g>
-  <path d="m251 165 10-3 13-3 11-10 8 4 23-11 27 4 16 11 19 3 7 6m-104-7 15-3 21-10 11 5 15 1 5 6 21 6m-68-4 18-8 9 4 8 1 6 5m-60 0-4 5m16-4-4 5m12-7-3 5m12-6-4 8m15-8-3 6m10-5-3 7m14-4-4 5"/>
-  <g stroke-width="1.25">
-    <use href="#wave" x="28" y="164"/>
-    <use href="#wave" x="43" y="178"/>
-    <use href="#wave" x="235" y="178"/>
-    <use href="#wave" x="17" y="194"/>
-    <use href="#wave" x="209" y="194"/>
-    <use href="#wave" x="92" y="210"/>
-    <use href="#wave" x="173" y="224"/>
-    <path d="M74 185h58m36-13h42m70 15h92m-257 15h45m40 0h35m87 7h58m-257 11h34"/>
-  </g>
+  <path d="M148 54q4-5 10-5m14-8 6 3 4-2m-17 14q16-14 20-6m-17 10q4-6 12-9m-20 3 5-3m-6 6 4-2m-2 5 4-2m-26 1q-4 2-4 6l3-1m33 1-5 2M113 105q5-6 13-8m39-19q13 6 17 17m-23-4q17 5 23 20m-69 4q-7 13-6 25m44 7 12-22m-28 12q7 5 6 19m-13 34-12 8m21-10-11 10m16-9-7 8m-68-15 10 10m-17-10 9 8m43-16q-4 6-16 9m-7-27q-1 8-7 14m-31 32v17m43-14v17m64-21v17"/>
+  <circle cx="153" cy="52" r="1.5" fill="#579d8d" stroke="none"/>
 </svg>

@@ -20,7 +20,7 @@
     <link rel="alternate" hreflang="en" href="https://kevintea.github.io/" />
     <link rel="alternate" hreflang="es" href="https://kevintea.github.io/es/" />
     <link rel="alternate" hreflang="x-default" href="https://kevintea.github.io/" />
-    <link rel="icon" href="/assets/favicon.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/assets/favicon.png?v=wave" />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;family=Fraunces:opsz,wght@9..144,500..600&amp;display=swap"
       rel="stylesheet"
@@ -174,10 +174,7 @@
       <section class="section work-intro" id="work" aria-labelledby="workflow-title">
         <div class="workflows">
           <p class="section-index">03 <span>/</span> Work</p>
-          <div class="section-heading">
-            <h2 id="workflow-title">My QA projects</h2>
-            <p>I built these two projects to work with AI agents. I mainly use <strong>Codex with Gentle AI and Engram</strong>. I also work with Claude Code and OpenCode.</p>
-          </div>
+          <h2 id="workflow-title">My QA projects</h2>
           <div class="projects">
             <article>
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
@@ -516,9 +513,9 @@
         <div>
           <p class="section-index">06 <span>/</span> Accessibility · a11y</p>
           <h2 id="case">Can you fix the error using only the keyboard?</h2>
-          <p>I use axe and Lighthouse to find accessibility issues and test manually with the keyboard.</p>
-          <p>The Playwright workshop test checks which messages appear when someone signs up twice with the same email. I’d also check where focus lands and whether I can correct the email and resubmit the form without a mouse.</p>
-          <p>I want to deepen my understanding of how WCAG applies to keyboard navigation and error messages.</p>
+          <p>I apply WCAG when testing forms. I combine axe and Lighthouse scans with manual keyboard testing.</p>
+          <p>If an email address is already in use, I check that the error message identifies the field and explains what to do next. I make sure focus stays visible and I can correct the address and resubmit the form without a mouse.</p>
+          <p>In the Playwright workshop, TC-6 checks that the duplicate email warning appears and the previous success message disappears.</p>
           <details>
             <summary>What I’d explore next with AI</summary>
             <p>I’d ask for variations on the same scenario, such as an extra space at the end of the email. Then I’d check with the product team whether both addresses should count as the same account before automating that rule.</p>
@@ -618,7 +615,7 @@
               <span><small>Accessibility</small>Beyond the Lighthouse score</span>
             </summary>
             <p>I start with axe and Lighthouse. Then I put the mouse away, try to register with an email that’s already in use and follow keyboard focus when the error appears.</p>
-            <p>Can I find the field, fix the address and submit again? I record the keystrokes and where I lost my place. This is one of the situations I want to explore as I deepen my understanding of WCAG.</p>
+            <p>If focus jumps to the top of the page, I record the keystrokes and count how many times I have to press Tab to get back to the field. That gives the team a way to reproduce the issue.</p>
           </details>
           <details>
             <summary>

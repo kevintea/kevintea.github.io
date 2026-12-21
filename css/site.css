@@ -542,7 +542,7 @@ a:hover .out {
 
 .lab {
   display: block;
-  background: url('/assets/trail.svg') right 0 top clamp(3rem, 6vw, 5.5rem) / 29% auto no-repeat;
+  background: url('/assets/trail.svg') right 0 top clamp(2.75rem, 5.6vw, 5rem) / 32% auto no-repeat;
 }
 
 .lab h2 {
@@ -1108,7 +1108,11 @@ a:hover .out {
 }
 
 .entries p + p {
-  margin-block: 0.8rem 1.65rem;
+  margin-top: 0.8rem;
+}
+
+.entries p:last-child {
+  margin-bottom: 1lh;
 }
 
 .reschedule .options-row {
@@ -1450,7 +1454,8 @@ details p {
   }
 
   .lab {
-    background: none;
+    background-position: right top 1.25rem;
+    background-size: min(10.5rem, 100% - 11.75rem) auto;
   }
 
   .lab article {

@@ -117,12 +117,27 @@ def check_notes(page, language):
     expect(notes.get_by_role("heading", name="Field Notes")).to_be_in_viewport()
     entries = notes.locator("details")
     assert entries.count() == 5
+    assert entries.locator("summary").filter(has_text="Lighthouse").count() == 1
     for entry in entries.all():
+        closed_height = entry.bounding_box()["height"]
         entry.locator("summary").press("Enter")
         assert entry.locator("p:visible").count() >= 2
+        assert entry.evaluate(
+            """note => {
+                const last = note.querySelector("p:last-child");
+                const divider = note.getBoundingClientRect().bottom
+                    - parseFloat(getComputedStyle(note).borderBottomWidth);
+                const gap = divider - last.getBoundingClientRect().bottom;
+                return gap >= parseFloat(getComputedStyle(last).lineHeight);
+            }"""
+        ), "Leave one line of space before the divider"
+        if "Lighthouse" in entry.locator("summary").inner_text():
+            assert "Tab" in entry.inner_text()
+            assert "profundizar" not in entry.inner_text() and "deepen" not in entry.inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         entry.locator("summary").press("Space")
         expect(entry.locator("p").first).to_be_hidden()
+        assert entry.bounding_box()["height"] == closed_height
 
 
 def check_lab(page, language):
@@ -219,6 +234,17 @@ def check_page(page, path, width):
     page.set_viewport_size({"width": width, "height": 850})
     page.goto(ORIGIN + path)
     assert page.locator("html").get_attribute("lang") == language
+    icon = page.locator('link[rel="icon"]').get_attribute("href")
+    assert icon.startswith("/assets/favicon.png?"), "Use a fresh URL for the coastal icon"
+    assert page.evaluate(
+        """async href => {
+            const image = new Image();
+            image.src = href;
+            await image.decode();
+            return image.naturalWidth === image.naturalHeight && image.naturalWidth >= 32;
+        }""",
+        icon,
+    )
     assert page.locator("h1").inner_text().strip() == "Kevin Tea"
     assert page.locator(".role").inner_text().strip() == "Quality Engineer"
     check_typography(page)
@@ -243,7 +269,7 @@ def check_page(page, path, width):
         assert workflows.get_by_role("heading", name=name).is_visible(), name
     workflow_text = workflows.inner_text()
     for tool in ("Codex", "Gentle AI", "Engram", "Claude Code", "OpenCode"):
-        assert tool in workflow_text, tool
+        assert tool not in workflow_text, tool
 
     check_psynaps(page, language)
     check_budget(page, language)
@@ -259,8 +285,13 @@ def check_page(page, path, width):
     keyboard = "teclado" if language == "es" else "keyboard"
     for practice in ("axe", "Lighthouse", keyboard):
         assert practice in accessibility, practice
-    goal = "Quiero profundizar" if language == "es" else "I want to deepen"
-    assert any(goal in line and "WCAG" in line for line in accessibility.splitlines())
+    if language == "es":
+        checks = ("Aplico las pautas WCAG", "mensaje de error", "foco")
+    else:
+        checks = ("I apply WCAG", "error message", "focus")
+    for check in checks:
+        assert check in accessibility, check
+    assert "profundizar" not in accessibility and "deepen" not in accessibility
     hobby = "trekking" if language == "es" else "hike"
     assert hobby in page.locator(".about").inner_text()
     assert not page.locator('a[href^="mailto:"], a[href^="tel:"]').count()
