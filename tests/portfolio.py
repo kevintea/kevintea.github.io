@@ -267,9 +267,15 @@ def check_page(page, path, width):
     assert workflows.is_visible(), "Personal workflows should lead the work section"
     for name in ("Portable Work Method", "Portable QA Harness"):
         assert workflows.get_by_role("heading", name=name).is_visible(), name
+    title = "Orquestación de agentes" if language == "es" else "Agent orchestration"
+    agents = page.locator(".disciplines details").filter(has_text=title)
+    agent_text = agents.text_content()
+    criteria = "criterios de aceptación" if language == "es" else "acceptance criteria"
+    assert criteria in agent_text
     workflow_text = workflows.inner_text()
     for tool in ("Codex", "Gentle AI", "Engram", "Claude Code", "OpenCode"):
         assert tool not in workflow_text, tool
+        assert tool not in agent_text, tool
 
     check_psynaps(page, language)
     check_budget(page, language)
