@@ -26,6 +26,11 @@ GitHub Pages deployment at `https://kevintea.github.io/`.
 The sun and moon control switches the current page between dark and light. Each language page
 starts in dark mode. Expand the experience entries with a click or the keyboard.
 
+Expand each project for a simulated example. In [How I Engineer Quality](./index.html#process),
+use the arrow keys to follow seven decisions about one booking. In the Lab, switch between the
+original and revised departures to compare the two refund outcomes. The five
+[Field Notes](./index.html#notes) open with Enter or Space.
+
 In [Quality Engineering Lab](./index.html#lab), use Tab to reach a group and the arrow keys to
 change the case or its inputs. The CSS switches between prepared outcomes for a booking, a
 payment retry and an AI-assisted review. These simulations run no transactions or agents.
@@ -62,6 +67,11 @@ intencionalmente el despliegue de GitHub Pages en `https://kevintea.github.io/`.
 
 El control del sol y la luna cambia el tema de la página actual. Cada idioma comienza en modo
 oscuro. Los apartados de experiencia se pueden desplegar con un clic o con el teclado.
+
+Desplegá cada proyecto para ver un ejemplo simulado. En [How I Engineer Quality](./es/index.html#process)
+usá las flechas para recorrer siete decisiones sobre una reserva. En el Lab, compará el reintegro
+según el horario original y el nuevo. Las cinco [Field Notes](./es/index.html#notas) se abren
+con Enter o la barra espaciadora.
 
 En [Quality Engineering Lab](./es/index.html#lab), usá Tab para llegar a cada grupo y las flechas
 para cambiar de caso o de opción. El CSS muestra resultados preparados para una reserva, un

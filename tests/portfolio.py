@@ -25,6 +25,53 @@ def serve_local(route):
     route.fulfill(status=404, path=ROOT / "404.html")
 
 
+def check_method(page, language):
+    es = language == "es"
+    assert ("cientos de pruebas" if es else "hundreds of tests") in page.locator(".hero-lede").inner_text()
+    projects = page.locator(".projects details")
+    assert projects.count() == 2
+    for project in projects.all():
+        project.locator("summary").press("Enter")
+        expect(project.locator("p").first).to_be_visible()
+        assert ("simulado" if es else "simulated") in project.inner_text().lower()
+        project.locator("summary").press("Enter")
+    page.locator('.workflows a[href="#process"]').click()
+    walk = page.locator("#process")
+    expect(walk.get_by_role("heading", name="How I Engineer Quality")).to_be_in_viewport()
+    steps = walk.get_by_role("radio")
+    labels = (["Requisito", "Negocio", "Riesgos", "Estrategia", "Agentes", "Validación", "Evidencia"]
+              if es else ["Requirement", "Business", "Risks", "Strategy", "Agents", "Validation", "Evidence"])
+    assert steps.count() == len(labels)
+    steps.first.focus()
+    for index, label in enumerate(labels):
+        if index:
+            page.keyboard.press("ArrowRight")
+        selected = steps.nth(index)
+        expect(selected).to_be_checked()
+        expect(selected).to_have_accessible_name(label)
+        panel = walk.locator('[role="status"] > div:visible')
+        expect(panel).to_have_count(1)
+        expect(panel).to_have_attribute("id", selected.get_attribute("aria-controls"))
+        expect(panel).to_contain_text(label)
+        expect(panel.locator("dd")).to_have_count(2)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def check_notes(page, language):
+    anchor = "#notas" if language == "es" else "#notes"
+    page.locator(f'nav a[href="{anchor}"]').click()
+    notes = page.locator(anchor)
+    expect(notes.get_by_role("heading", name="Field Notes")).to_be_in_viewport()
+    entries = notes.locator("details")
+    assert entries.count() == 5
+    for entry in entries.all():
+        entry.locator("summary").press("Enter")
+        assert entry.locator("p:visible").count() >= 2
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        entry.locator("summary").press("Space")
+        expect(entry.locator("p").first).to_be_hidden()
+
+
 def check_lab(page, language):
     es = language == "es"
     lab = page.locator("#lab")
@@ -54,7 +101,7 @@ def check_lab(page, language):
         radio = case.get_by_role("radio", name=choice, exact=True)
         radio.click()
         expect(radio).to_be_checked()
-        result = case.get_by_role("status")
+        result = case.locator(".demo").get_by_role("status")
         visible_result = result.locator(":scope > div:visible")
         expect(visible_result).to_have_count(1)
         expect(visible_result).to_contain_text(expected)
@@ -66,6 +113,20 @@ def check_lab(page, language):
     check_result(trip, "23 h", "Ambas cobran" if es else "Both charge")
     check_result(trip, "24 h", "La prueba detecta" if es else "The test catches")
     check_result(trip, "25 h", "Ambas permiten" if es else "Both allow")
+
+    time = trip.locator(".reschedule")
+    choices = time.get_by_role("radio")
+    expect(choices.first).to_be_checked()
+    result = time.locator('[role="status"] > div:visible')
+    expect(result).to_have_count(1)
+    expect(result).to_contain_text("22 h")
+    expect(result).to_contain_text("Con cargo" if es else "Fee")
+    choices.first.press("ArrowRight")
+    expect(choices.last).to_be_checked()
+    expect(result).to_have_count(1)
+    expect(result).to_contain_text("26 h")
+    expect(result).to_contain_text("Gratis" if es else "Free")
+    expect(trip.get_by_role("radio", name="25 h")).to_be_checked()
 
     payment = select_case(1)
     check_result(payment, "Solo pedido" if es else "Order only", "1/1")
@@ -111,7 +172,9 @@ def check_page(page, path, width):
     for tool in ("Codex", "Gentle AI", "Engram", "Claude Code", "OpenCode"):
         assert tool in workflow_text, tool
 
+    check_method(page, language)
     check_lab(page, language)
+    check_notes(page, language)
     assert not page.locator("body").evaluate(r"el => el.innerText.includes('\\n')")
     a11y = "#accesibilidad" if language == "es" else "#accessibility"
     page.locator(f'main a[href="{a11y}"]').click()

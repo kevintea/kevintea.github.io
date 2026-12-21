@@ -49,6 +49,7 @@
           <a href="#trabajo">Trabajo</a>
           <a href="#lab">Lab</a>
           <a href="#metodo">Experiencia</a>
+          <a href="#notas">Notas</a>
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#contacto">Contacto</a>
         </div>
@@ -83,7 +84,7 @@
         </figure>
         <div class="hero-copy">
           <p class="specialties">Ingeniería con IA · Estrategia de pruebas · <a href="#accesibilidad">Accesibilidad</a></p>
-          <p class="hero-lede">Diseño sistemas de calidad adaptados a las reglas de cada negocio. Combino análisis de producto, automatización, exploración heurística e inteligencia artificial para identificar riesgos, cuestionar supuestos y mejorar la confianza en cada entrega.</p>
+          <p class="hero-lede">La IA puede generar cientos de pruebas. Mi trabajo es entender cuáles importan y qué estamos dejando afuera.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#trabajo">
               Ver mi trabajo <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -96,34 +97,157 @@
 
       <section class="section work-intro" id="trabajo" aria-labelledby="workflow-title">
         <div class="workflows">
-          <div>
-            <p class="section-index">01 <span>/</span> Trabajo</p>
-            <h2 id="workflow-title">Mis flujos con IA</h2>
-            <p>Creé dos proyectos que mantengo en GitHub para adaptar el trabajo de los agentes a las reglas de cada negocio. Así, el equipo puede seguir cada requisito hasta la prueba que lo valida.</p>
-            <p>Trabajo principalmente con <strong>Codex, Gentle AI y Engram</strong>. También uso Claude Code y OpenCode.</p>
+          <p class="section-index">01 <span>/</span> Trabajo</p>
+          <div class="section-heading">
+            <h2 id="workflow-title">Mis proyectos de QA</h2>
+            <p>Creé estos dos proyectos para trabajar con agentes de IA. Uso principalmente <strong>Codex, Gentle AI y Engram</strong>. También trabajo con Claude Code y OpenCode.</p>
           </div>
           <div class="projects">
-            <div>
+            <article>
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
                 <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
               </svg>
-              <h3>Portable Work Method</h3>
-              <p>Antes de implementar un cambio, dejo por escrito qué problema resolvemos, hasta dónde llega la tarea y qué evidencia necesitamos para darla por terminada.</p>
-              <p class="sequence">Contexto → Especificación → Trabajo → Evidencia</p>
-            </div>
-            <div>
+              <p class="tag">De la idea al requisito</p>
+              <h3 lang="en">Portable Work Method</h3>
+              <p>Antes de delegar una tarea, dejo por escrito el problema, las reglas que acordamos con producto y las dudas que siguen abiertas. Así puedo retomar el trabajo sin perder el porqué de cada decisión.</p>
+              <details>
+                <summary>Ver una especificación</summary>
+                <p><strong>Ejemplo simulado.</strong> Cancelar una excursión con al menos 24 horas de anticipación es gratis. Queda una pregunta para el operador. Si cambia la salida, ¿desde qué horario contamos esas 24 horas?</p>
+              </details>
+            </article>
+            <article>
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
                 <path d="m2 6 2 2 4-5m3 3h11M2 16l2 2 4-5m3 3h11" />
               </svg>
-              <h3>Portable QA Harness</h3>
-              <p>Coordino agentes que ejecutan pruebas y revisan cambios. Separo los resultados automáticos de los hallazgos de revisión y registro el próximo paso para poder retomar el trabajo en otra sesión.</p>
-            </div>
+              <p class="tag">De la prueba a la decisión</p>
+              <h3 lang="en">Portable QA Harness</h3>
+              <p>Coordino agentes que ejecutan pruebas y revisan el cambio por separado. Registro qué se comprobó, qué falta investigar y qué evidencia necesito para decidir si avanzamos.</p>
+              <details>
+                <summary>Ver una revisión</summary>
+                <p><strong>Ejemplo simulado.</strong> Las pruebas de 23 y 25 horas pasan. El revisor cambia ≥ por &gt; y siguen pasando. Agrego una prueba a las 24 horas exactas y compruebo que falle con esa modificación.</p>
+              </details>
+            </article>
           </div>
+          <a class="text-link next" href="#process">Recorrer mi método <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
         </div>
       </section>
 
+      <section class="section process" id="process" aria-labelledby="process-title">
+        <p class="section-index">02 <span>/</span> Cómo trabajo</p>
+        <div class="section-heading">
+          <h2 id="process-title" lang="en">How I Engineer Quality</h2>
+          <p>Caso simulado · Una reserva de trekking</p>
+        </div>
+        <fieldset>
+          <legend>Elegí una etapa del proceso</legend>
+          <div class="options-row stops">
+            <label>
+              <input type="radio" name="phase" aria-controls="step-1" checked />
+              <span aria-hidden="true">01</span><span>Requisito</span>
+            </label>
+            <label>
+              <input type="radio" name="phase" aria-controls="step-2" />
+              <span aria-hidden="true">02</span><span>Negocio</span>
+            </label>
+            <label>
+              <input type="radio" name="phase" aria-controls="step-3" />
+              <span aria-hidden="true">03</span><span>Riesgos</span>
+            </label>
+            <label>
+              <input type="radio" name="phase" aria-controls="step-4" />
+              <span aria-hidden="true">04</span><span>Estrategia</span>
+            </label>
+            <label>
+              <input type="radio" name="phase" aria-controls="step-5" />
+              <span aria-hidden="true">05</span><span>Agentes</span>
+            </label>
+            <label>
+              <input type="radio" name="phase" aria-controls="step-6" />
+              <span aria-hidden="true">06</span><span>Validación</span>
+            </label>
+            <label>
+              <input type="radio" name="phase" aria-controls="step-7" />
+              <span aria-hidden="true">07</span><span>Evidencia</span>
+            </label>
+          </div>
+          <div role="status" aria-atomic="true">
+            <div id="step-1">
+              <div>
+                <p class="tag">01 · Requisito</p>
+                <h3>¿Cuándo se puede cancelar gratis?</h3>
+              </div>
+              <dl>
+                <div><dt>Mi decisión</dt><dd>Confirmar con producto si cancelar exactamente 24 horas antes da derecho al reintegro completo.</dd></div>
+                <div><dt>Qué le pido a la IA</dt><dd>Que convierta la política de cancelación en ejemplos y marque qué respuestas faltan.</dd></div>
+              </dl>
+            </div>
+            <div id="step-2">
+              <div>
+                <p class="tag">02 · Negocio</p>
+                <h3>¿Qué pasa si cambia la salida?</h3>
+              </div>
+              <dl>
+                <div><dt>Mi decisión</dt><dd>Preguntarle al operador si vale el horario original o el nuevo. Esa decisión cambia el importe del reintegro.</dd></div>
+                <div><dt>Qué le pido a la IA</dt><dd>Que calcule los dos escenarios con la misma hora de cancelación y deje la regla pendiente de confirmación.</dd></div>
+              </dl>
+            </div>
+            <div id="step-3">
+              <div>
+                <p class="tag">03 · Riesgos</p>
+                <h3>¿Quién pierde si nos equivocamos?</h3>
+              </div>
+              <dl>
+                <div><dt>Mi decisión</dt><dd>Priorizar el cobro indebido y el riesgo de que alguien no pueda cancelar a tiempo usando el teclado.</dd></div>
+                <div><dt>Qué le pido a la IA</dt><dd>Que explore husos horarios, demoras y reintentos. Después ordeno los casos por su impacto en las personas.</dd></div>
+              </dl>
+            </div>
+            <div id="step-4">
+              <div>
+                <p class="tag">04 · Estrategia</p>
+                <h3>¿Qué conviene automatizar?</h3>
+              </div>
+              <dl>
+                <div><dt>Mi decisión</dt><dd>Probar el cálculo en segundos alrededor del límite. Reservo el navegador para el recorrido completo, incluido el foco.</dd></div>
+                <div><dt>Qué le pido a la IA</dt><dd>Que arme una tabla con un segundo menos, el límite exacto y un segundo más. Yo reviso los importes esperados.</dd></div>
+              </dl>
+            </div>
+            <div id="step-5">
+              <div>
+                <p class="tag">05 · Agentes</p>
+                <h3>¿Cómo evito que repitan el mismo supuesto?</h3>
+              </div>
+              <dl>
+                <div><dt>Mi decisión</dt><dd>Separar responsabilidades. Un agente prepara las pruebas y otro revisa la regla original sin leer la justificación del primero.</dd></div>
+                <div><dt>Qué le pido a la IA</dt><dd>Que el revisor busque un caso que contradiga la solución y explique qué decisión de negocio pone en duda.</dd></div>
+              </dl>
+            </div>
+            <div id="step-6">
+              <div>
+                <p class="tag">06 · Validación</p>
+                <h3>¿La prueba detectaría un cobro incorrecto?</h3>
+              </div>
+              <dl>
+                <div><dt>Mi decisión</dt><dd>Cambiar ≥ por &gt; en una copia del cálculo. La prueba de las 24 horas exactas debería fallar.</dd></div>
+                <div><dt>Qué le pido a la IA</dt><dd>Que ejecute las dos versiones con el mismo reloj y me muestre qué prueba detectó el cambio.</dd></div>
+              </dl>
+            </div>
+            <div id="step-7">
+              <div>
+                <p class="tag">07 · Evidencia</p>
+                <h3>¿Qué falta para dar el visto bueno?</h3>
+              </div>
+              <dl>
+                <div><dt>Mi decisión</dt><dd>Pedir el horario de referencia acordado con producto, los importes y el recorrido con teclado antes de recomendar la entrega.</dd></div>
+                <div><dt>Qué le pido a la IA</dt><dd>Que reúna la regla, los resultados y las preguntas abiertas. Si el reintegro sigue en duda, freno la entrega.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+        <a class="text-link next" href="#lab">Probar el caso en el Lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+      </section>
+
       <section class="section lab" id="lab" aria-labelledby="lab-title">
-        <p class="section-index">02 <span>/</span> Casos simulados</p>
+        <p class="section-index">03 <span>/</span> Casos simulados</p>
         <h2 id="lab-title" lang="en">Quality Engineering Lab</h2>
         <fieldset class="case-picker">
           <legend>Elegí un caso simulado</legend>
@@ -193,6 +317,31 @@
                   <p>Ambas permiten cancelar gratis. Este caso deja pasar el cambio.</p>
                 </div>
               </div>
+            </fieldset>
+          </div>
+          <div class="reschedule">
+            <div>
+              <p class="tag">Cambio de horario</p>
+              <h4>¿Le devolvés la plata?</h4>
+              <p>La excursión salía el sábado a las 10:00. El operador la pasa a las 14:00. La persona cancela el viernes a las 12:00.</p>
+            </div>
+            <fieldset>
+              <legend>¿Qué salida tomás como referencia?</legend>
+              <div class="options-row">
+                <label>
+                  <input type="radio" name="departure" aria-controls="original" checked />
+                  Original · 10:00
+                </label>
+                <label>
+                  <input type="radio" name="departure" aria-controls="revised" />
+                  Nueva · 14:00
+                </label>
+              </div>
+              <div role="status">
+                <div id="original"><span>22 h</span> <strong class="alert">Con cargo</strong></div>
+                <div id="revised"><span>26 h</span> <strong>Gratis</strong></div>
+              </div>
+              <p>Yo confirmaría con producto qué horario rige antes de automatizar el reintegro. Las dos cuentas dan bien. La política define cuál corresponde.</p>
             </fieldset>
           </div>
         </article>
@@ -289,7 +438,7 @@
 
       <section class="section work" id="accesibilidad" aria-labelledby="case">
         <div>
-          <p class="section-index">03 <span>/</span> Accesibilidad · a11y</p>
+          <p class="section-index">04 <span>/</span> Accesibilidad · a11y</p>
           <h2 id="case">¿Podés corregir el error solo con el teclado?</h2>
           <p>Uso axe y Lighthouse para detectar problemas de accesibilidad y hago pruebas manuales con el teclado.</p>
           <p>En el taller de Playwright, la prueba verifica qué mensajes aparecen al registrar dos veces el mismo correo. Yo también comprobaría dónde queda el foco y si puedo corregir el correo y volver a enviar el formulario sin usar el mouse.</p>
@@ -320,7 +469,7 @@
 
       <section class="section experience" id="metodo" aria-labelledby="practice">
         <div>
-          <p class="section-index">04 <span>/</span> Experiencia</p>
+          <p class="section-index">05 <span>/</span> Experiencia</p>
           <h2 id="practice">Del riesgo a la prueba</h2>
         </div>
         <div class="disciplines">
@@ -347,9 +496,68 @@
         </div>
       </section>
 
+      <section class="section notes" id="notas" aria-labelledby="notes-title">
+        <div>
+          <p class="section-index">06 <span>/</span> Apuntes</p>
+          <h2 id="notes-title" lang="en">Field Notes</h2>
+          <p>Preguntas que me hago cuando diseño pruebas, reviso el trabajo de un agente o recorro un producto con el teclado.</p>
+          <svg class="compass" aria-hidden="true" viewBox="0 0 214 104" fill="none" stroke="currentColor">
+            <circle cx="53" cy="52" r="39" />
+            <circle cx="53" cy="52" r="32" stroke-dasharray="1 4" />
+            <path d="M53 4v19m0 58v19M5 52h19m58 0h19M28 27l7 7m36 36 7 7M28 77l7-7m36-36 7-7" />
+            <path d="m65 23-4 32-20 26 4-32Z" stroke-width="1.5" />
+            <path d="m65 23-4 32-16-6Z" fill="currentColor" />
+            <path d="M102 52c45-24 58 30 32 29-25-1-13-48 59-48" stroke-dasharray="3 5" stroke-linecap="round" stroke-width="1.6" />
+            <path d="m194 28 10 10m0-10-10 10" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="entries">
+          <details>
+            <summary>
+              <span aria-hidden="true">01</span>
+              <span><small>Riesgo de producto</small>Todas las pruebas pasan. El cliente pagó dos veces.</span>
+            </summary>
+            <p>En el caso simulado del Lab, el banco procesa el pago, pero el navegador pierde la respuesta. La persona vuelve a intentarlo. El pedido figura como confirmado y la prueba pasa.</p>
+            <p>¿Cuántos cobros quedaron asociados a ese pedido? Variaría la demora y el número de reintentos. En este ejemplo de pago único, cada pedido confirmado debe tener exactamente un cobro. Esa es la condición que falta verificar.</p>
+          </details>
+          <details>
+            <summary>
+              <span aria-hidden="true">02</span>
+              <span><small>Agentes de IA</small>¿Quién prueba las pruebas que genera la IA?</span>
+            </summary>
+            <p>Le doy a un agente la regla de cancelación y le pido ejemplos. A otro le doy la política original y le pido que busque un caso que deje al cliente sin el reintegro que le corresponde.</p>
+            <p>Después comparo los supuestos de ambos. Si los dos eligieron la salida original y la política nunca lo dice, la coincidencia me deja una pregunta para producto. La anoto antes de convertirla en una prueba.</p>
+          </details>
+          <details>
+            <summary>
+              <span aria-hidden="true">03</span>
+              <span><small>Mutation testing</small>¿Cuánto vale una prueba que siempre pasa?</span>
+            </summary>
+            <p>Cambio una sola cosa en una copia de la regla. Donde decía «al menos 24 horas», ahora dice «más de 24 horas». A las 23 y a las 25, el resultado es idéntico.</p>
+            <p>La prueba de las 24 horas exactas es la que distingue las dos reglas. Si también pasa, reviso el reloj, los datos y el importe que verifica la prueba. Quiero saber por qué un cambio que le costaría dinero a alguien pasó inadvertido.</p>
+          </details>
+          <details>
+            <summary>
+              <span aria-hidden="true">04</span>
+              <span><small>Accesibilidad</small>Más allá del puntaje de Lighthouse</span>
+            </summary>
+            <p>Uso axe y Lighthouse como punto de partida. Después dejo el mouse a un lado, intento registrarme con un correo repetido y sigo el foco cuando aparece el error.</p>
+            <p>¿Puedo encontrar el campo, corregirlo y volver a enviar el formulario? Registro la secuencia de teclas y dónde se pierde el recorrido. Es uno de los casos con los que quiero profundizar en las pautas WCAG.</p>
+          </details>
+          <details>
+            <summary>
+              <span aria-hidden="true">05</span>
+              <span><small>Método de trabajo</small>Cómo adapto mis agentes a las reglas del negocio</span>
+            </summary>
+            <p>Cuando cambio de producto, empiezo por el vocabulario. En una excursión, «cancelada» puede significar que se liberó el cupo. En el registro de pagos, el reintegro todavía puede estar pendiente.</p>
+            <p>En Portable Work Method documento esa diferencia con un ejemplo. En Portable QA Harness separo las verificaciones de reserva y pago. Así, si una falla, puedo explicar qué parte de la operación quedó incompleta.</p>
+          </details>
+        </div>
+      </section>
+
       <section class="section about" id="sobre-mi" aria-labelledby="personal">
         <div>
-          <p class="section-index">05 <span>/</span> Sobre mí</p>
+          <p class="section-index">07 <span>/</span> Sobre mí</p>
           <h2 id="personal">De la costa a la montaña</h2>
           <p>Vivo en Mar del Plata. Me gusta viajar por el intercambio cultural, sobre todo por esas charlas con gente que ve el mundo de otra manera. Y aunque tengo el mar cerca, cuando puedo me escapo a la montaña a hacer trekking.</p>
         </div>
@@ -358,7 +566,7 @@
 
       <section class="section contact" id="contacto" aria-labelledby="reach">
         <div>
-          <p class="section-index">06 <span>/</span> Contacto</p>
+          <p class="section-index">08 <span>/</span> Contacto</p>
           <h2 id="reach">Hablemos de QA.</h2>
           <p>Busco oportunidades en Quality Engineering y QA Automation. Si estás armando un equipo, necesitás ayuda con una estrategia de pruebas o querés compartir ideas, escribime.</p>
         </div>

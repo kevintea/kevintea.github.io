@@ -538,68 +538,6 @@ a:hover .out {
   line-height: 1.75;
 }
 
-.work-intro {
-  display: block;
-}
-
-.workflows {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 8%;
-}
-
-.workflows p + p {
-  margin-top: 1rem;
-}
-
-.workflows strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.projects > div {
-  position: relative;
-  padding-left: 3.75rem;
-}
-
-.projects > div:first-child {
-  padding-bottom: 2.25rem;
-}
-
-.projects > div:first-child::after {
-  position: absolute;
-  content: '';
-  top: 2.75rem;
-  bottom: 0.5rem;
-  left: 1.25rem;
-  border-left: 1px dashed var(--line);
-}
-
-.projects .icon {
-  position: absolute;
-  top: -0.25rem;
-  left: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface-raised);
-  color: var(--accent);
-}
-
-.projects h3 {
-  font-weight: 600;
-  font-size: clamp(1.3rem, 2vw, 1.55rem);
-}
-
-.workflows .projects .sequence {
-  color: var(--accent);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-wrap: balance;
-}
-
 .lab {
   display: block;
   background: url('/assets/trail.svg') right 0 top clamp(3rem, 6vw, 5.5rem) / 29% auto no-repeat;
@@ -610,6 +548,7 @@ a:hover .out {
   font-size: clamp(2.5rem, 4.6vw, 4.2rem);
 }
 
+.process fieldset,
 .lab fieldset {
   min-width: 0;
   margin: 0;
@@ -617,6 +556,7 @@ a:hover .out {
   border: 0;
 }
 
+.process legend,
 .case-picker legend {
   position: absolute;
   clip-path: inset(50%);
@@ -686,7 +626,7 @@ a:hover .out {
   display: grid;
   grid-template-columns: 1fr 0.96fr;
   align-items: start;
-  gap: 8%;
+  gap: 2.5rem 8%;
 }
 
 /* Each native radio group controls one case or one simulated result. */
@@ -695,7 +635,11 @@ a:hover .out {
 .case-picker:has([value="agents"]:not(:checked)) ~ #agents,
 .options-row:has(label:nth-child(1) input:not(:checked)) + [role="status"] > :nth-child(1),
 .options-row:has(label:nth-child(2) input:not(:checked)) + [role="status"] > :nth-child(2),
-.options-row:has(label:nth-child(3) input:not(:checked)) + [role="status"] > :nth-child(3) {
+.options-row:has(label:nth-child(3) input:not(:checked)) + [role="status"] > :nth-child(3),
+.options-row:has(label:nth-child(4) input:not(:checked)) + [role="status"] > :nth-child(4),
+.options-row:has(label:nth-child(5) input:not(:checked)) + [role="status"] > :nth-child(5),
+.options-row:has(label:nth-child(6) input:not(:checked)) + [role="status"] > :nth-child(6),
+.options-row:has(label:nth-child(7) input:not(:checked)) + [role="status"] > :nth-child(7) {
   display: none;
 }
 
@@ -734,21 +678,21 @@ a:hover .out {
   background: var(--surface-raised);
 }
 
-.demo legend {
+:is(.demo, .reschedule) legend {
   margin-bottom: 1rem;
   padding: 0;
   font-size: 1.05rem;
   font-weight: 700;
 }
 
-.demo .options-row {
+:is(.demo, .reschedule) .options-row {
   gap: 0.25rem;
   padding: 0.3rem;
   border-radius: 0.6rem;
   background: var(--surface);
 }
 
-.demo label {
+:is(.demo, .reschedule) label {
   flex: 1;
   text-align: center;
   border-radius: 0.4rem;
@@ -756,7 +700,7 @@ a:hover .out {
   line-height: 1.35;
 }
 
-.demo label:has(:checked) {
+:is(.demo, .reschedule) label:has(:checked) {
   background: var(--accent);
   color: var(--surface);
   font-weight: 700;
@@ -790,7 +734,7 @@ a:hover .out {
   text-align: right;
 }
 
-.demo .alert {
+:is(.demo, .reschedule) .alert {
   color: var(--warning);
 }
 
@@ -804,6 +748,292 @@ a:hover .out {
   color: var(--accent);
   font-weight: 700;
   margin-block: 1.2rem 0.15rem;
+}
+
+.work-intro,
+.process {
+  display: block;
+}
+
+.section-heading,
+.projects,
+.process [role="status"] > div,
+.reschedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 7%;
+}
+
+.section-heading {
+  align-items: center;
+}
+
+.section-heading h2 {
+  max-width: none;
+  margin: 0;
+}
+
+.workflows h2 {
+  font-size: clamp(2.45rem, 4vw, 3.5rem);
+}
+
+.workflows strong {
+  color: var(--ink);
+}
+
+.projects {
+  margin-block: 2.5rem 1.75rem;
+}
+
+.projects article {
+  border-block: 1px solid var(--line);
+  padding-block: 1.8rem 1.2rem;
+}
+
+.projects .icon {
+  float: right;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.section p.tag,
+.entries small,
+.entries summary > span:first-child {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.projects h3 {
+  margin-block: 0.6rem 1rem;
+  font-size: clamp(1.4rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.projects details {
+  margin-top: 0.5rem;
+  border: 0;
+  padding: 0;
+}
+
+.projects summary {
+  justify-content: flex-start;
+  padding-block: 0.75rem;
+  font-size: 0.97rem;
+  color: var(--accent);
+}
+
+.projects details p {
+  margin-top: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  font-size: 0.95rem;
+}
+
+.portfolio .next {
+  width: fit-content;
+  color: var(--accent);
+  gap: 0.65rem;
+}
+
+.portfolio .next:hover,
+.projects summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.process .section-heading {
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+}
+
+.process .section-heading p {
+  font-size: 0.92rem;
+  justify-self: end;
+}
+
+.stops {
+  position: relative;
+  margin: 2.5rem 0 2rem;
+}
+
+.stops::before {
+  content: '';
+  position: absolute;
+  inset: 1.4rem 7.14% auto;
+  border-top: 1px dashed var(--line);
+}
+
+.stops label {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+  padding: 0;
+}
+
+.stops label span:first-of-type {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  width: 2.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stops label:hover {
+  background: transparent;
+}
+
+.stops label:hover span:first-of-type,
+.stops label:has(:checked) span:first-of-type {
+  border-color: var(--accent);
+}
+
+.stops label:has(:checked) {
+  color: var(--accent);
+}
+
+.stops label:has(:checked) span:first-of-type {
+  color: var(--surface);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.process [role="status"] > div {
+  padding: clamp(1.5rem, 3.25vw, 3rem);
+  border-radius: 0.9rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  align-items: start;
+  margin-bottom: 1.4rem;
+}
+
+.process h3,
+.reschedule h4 {
+  font: 500 clamp(2rem, 3.1vw, 2.9rem)/1.12 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 1rem 0 0;
+}
+
+.process dl {
+  margin: 0;
+}
+
+.process dl div + div {
+  margin-top: 1rem;
+}
+
+.process dt {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.process dd {
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.reschedule {
+  grid-column: 1 / -1;
+  border-top: 1px dashed var(--line);
+  padding-top: 2.5rem;
+  grid-template-columns: 1fr 0.96fr;
+  column-gap: 8%;
+}
+
+.reschedule h4 {
+  margin-bottom: 1rem;
+}
+
+.reschedule [role="status"] > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 1.15rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reschedule strong {
+  color: var(--accent);
+}
+
+.reschedule fieldset p {
+  font-size: 0.95rem;
+}
+
+.notes {
+  align-items: start;
+  grid-template-columns: 0.77fr 1.23fr;
+}
+
+.compass {
+  display: block;
+  margin-top: 2rem;
+  color: var(--accent);
+  width: 13rem;
+  opacity: 0.7;
+}
+
+.entries details,
+.entries details + details {
+  padding: 0;
+}
+
+.entries summary {
+  gap: 1.25rem;
+  align-items: baseline;
+  padding-block: 1.55rem;
+  font: 500 clamp(1.5rem, 2.1vw, 1.9rem)/1.2 var(--font-display);
+  text-wrap: pretty;
+}
+
+.entries details:first-child summary {
+  padding-top: 0;
+}
+
+.entries summary::after {
+  margin-left: auto;
+  align-self: center;
+}
+
+.entries small,
+.entries summary > span:first-child {
+  font-family: var(--font-body);
+  margin-bottom: 0.55rem;
+}
+
+.entries p {
+  margin: 0 0 0 2.5rem;
+}
+
+.entries p + p {
+  margin-block: 0.8rem 1.65rem;
+}
+
+.reschedule .options-row {
+  background: var(--surface-raised);
 }
 
 @media (forced-colors: active) {
@@ -957,6 +1187,10 @@ details p {
 }
 
 @media (max-width: 60rem) {
+  .nav {
+    gap: 1.1rem;
+  }
+
   .section {
     column-gap: 5%;
   }
@@ -986,7 +1220,7 @@ details p {
     order: 1;
     width: 100%;
     justify-content: space-between;
-    font-size: clamp(0.78rem, 3.35vw, 0.9rem);
+    font-size: clamp(0.75rem, 3.15vw, 0.9rem);
   }
 
   .theme {
@@ -1055,13 +1289,73 @@ details p {
     scroll-margin-top: 6.5rem;
   }
 
-  .workflows {
+  .section-heading,
+  .projects,
+  .process .section-heading,
+  .process [role="status"] > div,
+  .reschedule {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: 1.25rem;
   }
 
-  .projects > div {
-    padding-left: 3.25rem;
+  .section-heading h2 {
+    margin-bottom: 0;
+  }
+
+  .projects {
+    margin-block: 1.75rem 0.85rem;
+    gap: 0;
+  }
+
+  .projects article {
+    padding-block: 1.4rem 0.75rem;
+  }
+
+  .projects article + article {
+    border-top: 0;
+  }
+
+  .process .section-heading p {
+    justify-self: start;
+  }
+
+  .stops {
+    margin-block: 1.4rem;
+  }
+
+  .stops label span:first-of-type {
+    width: clamp(2rem, 9vw, 2.75rem);
+    font-size: 0.75rem;
+  }
+
+  .stops label span:last-of-type {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .process [role="status"] > div {
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .reschedule {
+    margin-top: 0.75rem;
+    padding-top: 2rem;
+  }
+
+  .compass {
+    display: none;
+  }
+
+  .entries summary {
+    gap: 0.7rem;
+  }
+
+  .entries p {
+    margin-left: 0;
   }
 
   .lab {
@@ -1085,7 +1379,7 @@ details p {
     font-size: 0.82rem;
   }
 
-  .demo label {
+  :is(.demo, .reschedule) label {
     padding-inline: 0.25rem;
     font-size: 0.82rem;
   }
@@ -1123,14 +1417,14 @@ details p {
   }
 
   .nav-links {
-    font-size: 0.73rem;
+    font-size: 0.71rem;
   }
 
   .demo {
     padding: 1rem;
   }
 
-  .demo label {
+  :is(.demo, .reschedule) label {
     font-size: 0.76rem;
   }
 
